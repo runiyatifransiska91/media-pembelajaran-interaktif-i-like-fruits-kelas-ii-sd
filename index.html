@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Bahasa Inggris Kelas II - I Like Fruits | SDN UJUNGALANG 01</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --galaxy-purple: #7c3aed;
+      --deep-purple: #4c1d95;
+      --abyss-blue: #1e1b4b;
+      --honey-gold: #f59e0b;
+      --honey-light: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #6d28d9 0%, #3b0764 42%, #1e1b4b 78%, #0f172a 100%);
+      color: #1e293b;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Sinar matahari menembus air bawah laut */
+    .sun-rays {
+      position: fixed;
+      top: -10%;
+      left: 0;
+      width: 100%;
+      height: 75vh;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(115deg, rgba(245, 158, 11, 0.14) 0%, rgba(167, 139, 250, 0.05) 35%, transparent 65%),
+        linear-gradient(75deg, rgba(196, 181, 253, 0.16) 10%, transparent 50%),
+        linear-gradient(100deg, rgba(251, 191, 36, 0.12) 25%, transparent 60%);
+      filter: blur(8px);
+      animation: swayRays 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayRays {
+      0% { transform: skewX(-4deg) scaleY(1); opacity: 0.75; }
+      100% { transform: skewX(4deg) scaleY(1.06); opacity: 1; }
+    }
+
+    /* Animasi Gelembung Bawah Laut */
+    .bubble-bg {
+      position: fixed;
+      bottom: -60px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.75), rgba(196,181,253,0.22) 60%, rgba(124,58,237,0.12) 100%);
+      box-shadow: inset 0 0 8px rgba(255,255,255,0.6), 0 0 10px rgba(167,139,250,0.25);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatBubble linear infinite;
+    }
+
+    @keyframes floatBubble {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 0.75; }
+      50% { transform: translateY(-55vh) translateX(18px) scale(1); }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translateY(-115vh) translateX(-16px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Daun / Rumput laut berguguran melayang */
+    .falling-leaf {
+      position: fixed;
+      top: -50px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: driftLeaf linear infinite;
+    }
+
+    @keyframes driftLeaf {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.65; }
+      50% { transform: translateY(50vh) translateX(35px) rotate(180deg); }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(110vh) translateX(-25px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Bintang Berkilauan */
+    .twinkle-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 8px #f59e0b, 0 0 14px #fff;
+      animation: twinkleAnim ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkleAnim {
+      0% { transform: scale(0.5); opacity: 0.2; }
+      100% { transform: scale(1.25); opacity: 0.95; }
+    }
+
+    /* Tombol Gaya Bubble 3D Menggelembung */
+    .btn-bubble {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow:
+        0 6px 0 rgba(46, 16, 101, 0.45),
+        0 10px 18px rgba(0, 0, 0, 0.22),
+        inset 0 3px 6px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-bubble::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 14%;
+      width: 72%;
+      height: 36%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.05) 100%);
+      pointer-events: none;
+    }
+
+    .btn-bubble:hover {
+      transform: translateY(-3px) scale(1.03);
+      filter: brightness(1.06);
+    }
+
+    .btn-bubble:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow:
+        0 2px 0 rgba(46, 16, 101, 0.45),
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #9333ea 0%, #7c3aed 55%, #5b21b6 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      color: #1e1b4b;
+      border: 2px solid #fef3c7;
+      box-shadow:
+        0 6px 0 #92400e,
+        0 10px 18px rgba(0, 0, 0, 0.22),
+        inset 0 3px 6px rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-gold:active {
+      box-shadow: 0 2px 0 #92400e, 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+      color: #ffffff;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 6px 0 #065f46, 0 10px 18px rgba(0,0,0,0.2), inset 0 3px 6px rgba(255,255,255,0.6);
+    }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      color: #ffffff;
+      border: 2px solid #fecdd3;
+      box-shadow: 0 6px 0 #881337, 0 10px 18px rgba(0,0,0,0.2), inset 0 3px 6px rgba(255,255,255,0.6);
+    }
+
+    /* Efek Riak Air (Water Ripple) saat tombol diklik */
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: waterRipple 0.65s ease-out;
+      background: radial-gradient(circle, rgba(255,255,255,0.75) 10%, rgba(254,243,199,0.45) 50%, transparent 75%);
+      pointer-events: none;
+    }
+
+    @keyframes waterRipple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Bingkai Kartu Dunia Bawah Laut + Kontras Tinggi */
+    .ocean-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid rgba(245, 158, 11, 0.65);
+      border-radius: 1.75rem;
+      box-shadow:
+        0 18px 36px -8px rgba(15, 23, 42, 0.45),
+        0 0 0 6px rgba(124, 58, 237, 0.25),
+        inset 0 2px 10px rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Transisi Halaman Halus */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Flip Card Buah Interaktif */
+    .flip-card {
+      perspective: 1000px;
+      height: 245px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem;
+      box-shadow: 0 10px 20px rgba(76, 29, 149, 0.14);
+    }
+
+    .flip-card-front {
+      background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 70%, #fef3c7 100%);
+      border: 3px solid #ddd6fe;
+    }
+
+    .flip-card-back {
+      background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 100%);
+      color: #ffffff;
+      border: 3px solid #fbbf24;
+      transform: rotateY(180deg);
+    }
+
+    /* Animasi Karakter Pemandu Ikan/Penyelam */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .mascot-idle {
+      animation: mascotFloat 3.2s ease-in-out infinite;
+    }
+
+    /* Scrollbar halus untuk nav horizontal HP */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print Sertifikat */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative pb-24">
+  <!-- Lapisan Dekorasi Latar Dunia Bawah Laut -->
+  <div class="sun-rays"></div>
+  <div id="ocean-ambient-layer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- Siluet Terumbu Karang & Rumput Laut Bawah Layar (SVG) -->
+  <div class="fixed bottom-0 left-0 w-full pointer-events-none z-0 opacity-85">
+    <svg viewBox="0 0 1440 160" class="w-full h-24 sm:h-36 preserve-3d" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="coralGrad1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5b21b6" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.95"/>
+        </linearGradient>
+        <linearGradient id="coralGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.98"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#coralGrad1)" d="M0,120 C120,80 240,150 380,110 C520,70 650,145 800,105 C950,65 1120,140 1280,95 C1360,75 1410,95 1440,110 L1440,160 L0,160 Z"/>
+      <path fill="url(#coralGrad2)" d="M0,140 C180,105 320,160 510,125 C700,90 880,155 1080,120 C1240,95 1350,135 1440,125 L1440,160 L0,160 Z"/>
+    </svg>
+  </div>
+
+  <!-- HEADER & IDENTITAS SEKOLAH -->
+  <header class="relative z-20 pt-3 px-3 sm:px-6 max-w-6xl mx-auto">
+    <div class="bg-gradient-to-r from-violet-900/95 via-purple-800/95 to-indigo-900/95 border-2 border-amber-400/80 rounded-3xl px-4 py-3 shadow-2xl backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
+      <!-- Identitas Kiri -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 p-1.5 shadow-lg flex items-center justify-center border-2 border-white shrink-0">
+          <!-- Ikon Mutiara & Kerang Edukasi -->
+          <svg viewBox="0 0 64 64" class="w-full h-full">
+            <defs>
+              <radialGradient id="pearlGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </radialGradient>
+            </defs>
+            <path d="M10 38 C10 20, 54 20, 54 38 C54 48, 42 54, 32 54 C22 54, 10 48, 10 38 Z" fill="#7c3aed" stroke="#fff" stroke-width="2.5"/>
+            <path d="M14 36 C18 24, 46 24, 50 36" fill="none" stroke="#ddd6fe" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="36" r="10" fill="url(#pearlGrad)"/>
+            <circle cx="29" cy="33" r="3" fill="#ffffff" opacity="0.85"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="bg-amber-400 text-indigo-950 text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide shadow">SDN UJUNGALANG 01</span>
+            <span class="bg-violet-600/80 text-amber-200 border border-violet-400/50 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Kelas II (Fase A) • Sem. 1</span>
+          </div>
+          <h1 class="text-white font-display text-lg sm:text-2xl font-bold leading-tight drop-shadow mt-0.5">
+            English MPI: <span class="text-amber-300">I LIKE FRUITS</span>
+          </h1>
+          <p class="text-violet-200 text-xs font-semibold">Guru: <span class="text-white font-bold">Runiyati Fransiska, S.Pd</span></p>
+        </div>
+      </div>
+
+      <!-- Status Siswa & Tombol Suara -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div id="header-student-badge" class="hidden sm:flex items-center gap-2 bg-white/15 border border-amber-300/50 rounded-full px-3.5 py-1.5 text-white text-xs font-bold">
+          <span>🧑‍🎓</span>
+          <span id="header-student-name">Siswa Hebat</span>
+        </div>
+
+        <button id="btn-sound-toggle" onclick="toggleAudio()" class="btn-bubble btn-gold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5" title="Aktifkan/Matikan Suara">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">Suara ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BILAH NAVIGASI 7 MENU UTAMA -->
+    <nav aria-label="Navigasi Utama" class="mt-3 bg-indigo-950/85 border-2 border-violet-400/50 rounded-full p-1.5 shadow-xl backdrop-blur-md overflow-x-auto no-scrollbar">
+      <div class="flex items-center justify-start lg:justify-center gap-1.5 min-w-max mx-auto">
+        <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn btn-bubble btn-gold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🐚</span> Beranda
+        </button>
+        <button onclick="navigateTo('tujuan')" data-nav="tujuan" class="nav-btn btn-bubble btn-purple px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🎯</span> Tujuan
+        </button>
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn btn-bubble btn-purple px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>📚</span> Materi & Eksplorasi
+        </button>
+        <button onclick="navigateTo('simulasi')" data-nav="simulasi" class="nav-btn btn-bubble btn-purple px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🧺</span> Simulasi Interaktif
+        </button>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-btn btn-bubble btn-purple px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🎮</span> Game Edukasi
+        </button>
+        <button onclick="navigateTo('contoh')" data-nav="contoh" class="nav-btn btn-bubble btn-purple px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>💡</span> Contoh Soal
+        </button>
+        <button onclick="navigateTo('kuis')" data-nav="kuis" class="nav-btn btn-bubble btn-purple px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🏆</span> Kuis Evaluasi
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 mt-5">
+
+    <!-- =========================================================
+         1. HALAMAN BERANDA
+         ========================================================= -->
+    <section id="sec-beranda" class="page-section active">
+      <div class="ocean-card p-5 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Kolom Kiri: Sambutan & Input Nama -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 bg-purple-100 border-2 border-purple-300 text-purple-800 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+              <span>✨</span> Kurikulum Merdeka • Bahasa Inggris Fase A
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-indigo-950 leading-tight">
+              Hello, Kids! Let’s Learn <span class="text-purple-600 underline decoration-amber-400 decoration-4">“I Like Fruits”</span> 🍎🍌
+            </h2>
+
+            <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
+              Selamat datang di Media Pembelajaran Interaktif <strong>SDN UJUNGALANG 01</strong> bersama Ibu Guru <strong>Runiyati Fransiska, S.Pd</strong>. Ayo mengenal nama buah-buahan dalam Bahasa Inggris dan cara mengungkapkan buah kesukaanmu dengan seru!
+            </p>
+
+            <!-- Kotak Input Nama Siswa untuk Sertifikat -->
+            <div class="bg-gradient-to-r from-amber-50 to-purple-50 border-2 border-amber-300 rounded-2xl p-4 shadow-inner">
+              <label for="input-student-name" class="block text-sm font-extrabold text-indigo-950 mb-1.5">
+                ✍️ Tuliskan Nama Lengkapmu Sebelum Belajar (untuk Piagam Penghargaan):
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="text"
+                  id="input-student-name"
+                  placeholder="Contoh: Aisyah Putri / Budi Santoso"
+                  maxlength="40"
+                  class="flex-1 px-4 py-3 rounded-2xl border-2 border-purple-300 focus:border-amber-500 focus:outline-none text-base font-bold text-indigo-950 bg-white shadow-sm"
+                />
+                <button onclick="saveStudentName()" class="btn-bubble btn-emerald px-5 py-3 text-sm sm:text-base shrink-0">
+                  ✅ Simpan Nama
+                </button>
+              </div>
+              <p id="name-save-feedback" class="text-xs font-bold text-emerald-700 mt-1.5 hidden">
+                🎉 Nama berhasil disimpan! Selamat belajar ya!
+              </p>
+            </div>
+
+            <!-- Tombol Aksi Cepat -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('tujuan')" class="btn-bubble btn-gold px-6 py-3.5 text-base sm:text-lg flex items-center gap-2">
+                <span>🚀</span> Mulai Belajar Sekarang
+              </button>
+              <button onclick="navigateTo('simulasi')" class="btn-bubble btn-purple px-5 py-3.5 text-sm sm:text-base flex items-center gap-2">
+                <span>🧺</span> Langsung ke Simulasi Buah
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Karakter Pemandu Bawah Laut & Preview Buah Realistis -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-sm bg-gradient-to-b from-indigo-900 via-purple-800 to-violet-900 rounded-3xl p-5 border-4 border-amber-400 shadow-2xl text-center">
+              <!-- Karakter Pemandu Ikan Emas / Penyelam Ceria (SVG) -->
+              <div id="mascot-container" onclick="interactMascot()" class="mascot-idle cursor-pointer mx-auto w-44 h-44 flex items-center justify-center" title="Klik aku untuk menyapa!">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+                  <defs>
+                    <radialGradient id="fishBody" cx="40%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#fde047"/>
+                      <stop offset="55%" stop-color="#f59e0b"/>
+                      <stop offset="100%" stop-color="#b45309"/>
+                    </radialGradient>
+                    <linearGradient id="finGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#c084fc"/>
+                      <stop offset="100%" stop-color="#7c3aed"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Ekor -->
+                  <path d="M142 100 C168 65, 188 72, 182 100 C188 128, 168 135, 142 100 Z" fill="url(#finGrad)" stroke="#fef3c7" stroke-width="2"/>
+                  <!-- Sirip Atas -->
+                  <path d="M72 58 C88 28, 122 30, 128 60 Z" fill="url(#finGrad)" stroke="#fef3c7" stroke-width="2"/>
+                  <!-- Sirip Bawah -->
+                  <path d="M84 142 C96 168, 118 166, 122 140 Z" fill="url(#finGrad)"/>
+                  <!-- Badan Utama -->
+                  <ellipse cx="95" cy="102" rx="56" ry="44" fill="url(#fishBody)" stroke="#fef08a" stroke-width="2.5"/>
+                  <!-- Garis Hias -->
+                  <path d="M112 62 C104 88, 104 116, 112 142" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+                  <!-- Sirip Samping -->
+                  <path d="M92 108 C112 102, 120 120, 100 126 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+                  <!-- Mata Besar Ramah -->
+                  <circle cx="64" cy="92" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+                  <circle id="mascot-pupil" cx="61" cy="91" r="7" fill="#1e1b4b"/>
+                  <circle cx="59" cy="88" r="2.8" fill="#ffffff"/>
+                  <!-- Pipi Merona -->
+                  <ellipse cx="66" cy="111" rx="8" ry="4.5" fill="#fb7185" opacity="0.75"/>
+                  <!-- Mulut Senyum -->
+                  <path id="mascot-mouth" d="M44 108 Q53 118 62 109" fill="none" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
+                  <!-- Kacamata Selam Kecil di Dahi -->
+                  <rect x="48" y="64" width="34" height="14" rx="7" fill="#38bdf8" fill-opacity="0.75" stroke="#e0f2fe" stroke-width="2.5"/>
+                  <line x1="65" y1="64" x2="65" y2="78" stroke="#e0f2fe" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <!-- Balon Kata Pemandu -->
+              <div class="bg-white rounded-2xl p-3.5 shadow-lg border-2 border-amber-300 relative mt-1">
+                <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t-2 border-l-2 border-amber-300 rotate-45"></div>
+                <p id="mascot-speech" class="text-indigo-950 font-bold text-sm leading-snug">
+                  "Halo teman-teman Kelas 2! Klik aku atau pilih menu di atas untuk mulai belajar buah-buahan dalam Bahasa Inggris!"
+                </p>
+              </div>
+              <p class="text-amber-200 text-xs font-semibold mt-2.5">💡 Tips: Klik karakter ikan di atas untuk mendengar sapaan!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. HALAMAN TUJUAN PEMBELAJARAN
+         ========================================================= -->
+    <section id="sec-tujuan" class="page-section">
+      <div class="ocean-card p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4 mb-6">
+          <div>
+            <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Capaian Pembelajaran Fase A</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">🎯 Tujuan Pembelajaran (TP)</h2>
+          </div>
+          <div class="bg-purple-100 text-purple-900 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold">
+            Materi: <span class="text-purple-700 font-extrabold">I Like Fruits (Kelas II)</span>
+          </div>
+        </div>
+
+        <p class="text-slate-700 text-base sm:text-lg mb-6 font-medium">
+          Setelah mengikuti kegiatan pembelajaran interaktif ini, peserta didik diharapkan mampu:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- TP 1 -->
+          <div class="bg-gradient-to-b from-purple-50 to-white border-2 border-purple-200 rounded-3xl p-5 shadow-md hover:shadow-xl transition">
+            <div class="w-14 h-14 rounded-2xl bg-purple-600 text-white font-display text-2xl font-bold flex items-center justify-center shadow-md mb-4">
+              1
+            </div>
+            <h3 class="font-display text-xl font-bold text-indigo-950 mb-2">Mengenal Kosakata Buah</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Mengidentifikasi dan melafalkan minimal <strong>8 nama buah-buahan</strong> dalam Bahasa Inggris (<em>apple, banana, orange, mango, strawberry, watermelon, pineapple, grapes</em>) dengan ejaan dan pengucapan yang tepat.
+            </p>
+          </div>
+
+          <!-- TP 2 -->
+          <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-300 rounded-3xl p-5 shadow-md hover:shadow-xl transition">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-indigo-950 font-display text-2xl font-bold flex items-center justify-center shadow-md mb-4">
+              2
+            </div>
+            <h3 class="font-display text-xl font-bold text-indigo-950 mb-2">Mengungkapkan Suka & Tidak Suka</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Menggunakan kalimat sederhana untuk menyatakan buah yang disukai dengan pola <strong>“I like ...”</strong> dan buah yang tidak disukai dengan pola <strong>“I don’t like ...”</strong> secara percaya diri.
+            </p>
+          </div>
+
+          <!-- TP 3 -->
+          <div class="bg-gradient-to-b from-emerald-50 to-white border-2 border-emerald-200 rounded-3xl p-5 shadow-md hover:shadow-xl transition">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white font-display text-2xl font-bold flex items-center justify-center shadow-md mb-4">
+              3
+            </div>
+            <h3 class="font-display text-xl font-bold text-indigo-950 mb-2">Bertanya & Menjawab Sederhana</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Melakukan tanya jawab singkat dengan teman mengenai buah kesukaan menggunakan kalimat tanya <strong>“Do you like ...?”</strong> serta merespons dengan <strong>“Yes, I do”</strong> atau <strong>“No, I don’t”</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-end">
+          <button onclick="navigateTo('materi')" class="btn-bubble btn-purple px-6 py-3 text-base flex items-center gap-2">
+            <span>Lanjut ke Materi & Eksplorasi</span> <span>➡️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. HALAMAN MATERI & EKSPLORASI BERTAHAP
+         ========================================================= -->
+    <section id="sec-materi" class="page-section">
+      <div class="ocean-card p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4 mb-5">
+          <div>
+            <span class="bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full">Eksplorasi Bertahap</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">📚 Materi & Eksplorasi: I Like Fruits</h2>
+          </div>
+
+          <!-- Sub-Tab Materi -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchMaterialTab('vocab')" id="mat-tab-vocab" class="btn-bubble btn-gold px-4 py-2 text-xs sm:text-sm">
+              1️⃣ Kosakata Buah (8 Kartu)
+            </button>
+            <button onclick="switchMaterialTab('sentence')" id="mat-tab-sentence" class="btn-bubble btn-purple px-4 py-2 text-xs sm:text-sm">
+              2️⃣ I Like & I Don't Like
+            </button>
+            <button onclick="switchMaterialTab('dialogue')" id="mat-tab-dialogue" class="btn-bubble btn-purple px-4 py-2 text-xs sm:text-sm">
+              3️⃣ Tanya Jawab & Latihan Kilat
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1: KARTU KONSEP KOSAKATA BUAH (FLIP CARDS REALISTIS) -->
+        <div id="mat-panel-vocab" class="space-y-4">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm sm:text-base font-bold text-indigo-950">
+              👆 <strong>Petunjuk:</strong> Klik kartu buah untuk membalik dan melihat artinya, atau tekan tombol <strong>🔊 Dengarkan</strong> untuk mendengar pelafalan Bahasa Inggrisnya!
+            </p>
+          </div>
+
+          <div id="fruit-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Diisi otomatis oleh JavaScript dengan ilustrasi SVG realistis berlapis -->
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: KALIMAT I LIKE & I DON'T LIKE -->
+        <div id="mat-panel-sentence" class="hidden space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Kartu I LIKE -->
+            <div class="bg-gradient-to-br from-emerald-50 to-green-100 border-3 border-emerald-400 rounded-3xl p-5 shadow-md">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="text-3xl bg-white p-2 rounded-2xl shadow">😋</span>
+                <div>
+                  <h3 class="font-display text-2xl font-bold text-emerald-900">I like ...</h3>
+                  <p class="text-sm font-bold text-emerald-700">Artinya: Saya suka ...</p>
+                </div>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base mb-4">
+                Gunakan kata <strong>“I like”</strong> saat kamu menyukai suatu buah. Biasanya nama buah ditambah huruf <strong>-s</strong> di akhir (bentuk jamak/umum).
+              </p>
+              <div class="space-y-2.5">
+                <div class="bg-white rounded-2xl p-3 border border-emerald-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-indigo-950 text-base">“I like apples.”</p>
+                    <p class="text-xs text-slate-600 font-semibold">Saya suka buah apel.</p>
+                  </div>
+                  <button onclick="speakEnglish('I like apples')" class="btn-bubble btn-emerald px-3 py-1.5 text-xs">🔊 Dengar</button>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-emerald-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-indigo-950 text-base">“I like bananas.”</p>
+                    <p class="text-xs text-slate-600 font-semibold">Saya suka buah pisang.</p>
+                  </div>
+                  <button onclick="speakEnglish('I like bananas')" class="btn-bubble btn-emerald px-3 py-1.5 text-xs">🔊 Dengar</button>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-emerald-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-indigo-950 text-base">“I like sweet mangoes.”</p>
+                    <p class="text-xs text-slate-600 font-semibold">Saya suka buah mangga yang manis.</p>
+                  </div>
+                  <button onclick="speakEnglish('I like sweet mangoes')" class="btn-bubble btn-emerald px-3 py-1.5 text-xs">🔊 Dengar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu I DON'T LIKE -->
+            <div class="bg-gradient-to-br from-rose-50 to-orange-100 border-3 border-rose-400 rounded-3xl p-5 shadow-md">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="text-3xl bg-white p-2 rounded-2xl shadow">😖</span>
+                <div>
+                  <h3 class="font-display text-2xl font-bold text-rose-900">I don't like ...</h3>
+                  <p class="text-sm font-bold text-rose-700">Artinya: Saya tidak suka ...</p>
+                </div>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base mb-4">
+                Gunakan kata <strong>“I don’t like”</strong> (<em>I do not like</em>) saat kamu kurang menyukai suatu buah, misalnya karena terlalu asam.
+              </p>
+              <div class="space-y-2.5">
+                <div class="bg-white rounded-2xl p-3 border border-rose-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-indigo-950 text-base">“I don’t like pineapples.”</p>
+                    <p class="text-xs text-slate-600 font-semibold">Saya tidak suka buah nanas.</p>
+                  </div>
+                  <button onclick="speakEnglish('I do not like pineapples')" class="btn-bubble btn-rose px-3 py-1.5 text-xs">🔊 Dengar</button>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-rose-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-indigo-950 text-base">“I don’t like sour oranges.”</p>
+                    <p class="text-xs text-slate-600 font-semibold">Saya tidak suka jeruk yang asam.</p>
+                  </div>
+                  <button onclick="speakEnglish('I do not like sour oranges')" class="btn-bubble btn-rose px-3 py-1.5 text-xs">🔊 Dengar</button>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-rose-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-indigo-950 text-base">“I don’t like strawberries.”</p>
+                    <p class="text-xs text-slate-600 font-semibold">Saya tidak suka buah stroberi.</p>
+                  </div>
+                  <button onclick="speakEnglish('I do not like strawberries')" class="btn-bubble btn-rose px-3 py-1.5 text-xs">🔊 Dengar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Tata Bahasa Sederhana Anak SD -->
+          <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-4">
+            <h4 class="font-display text-lg font-bold text-purple-900 mb-1">💡 Tahukah Kamu? (Satu Buah vs Banyak Buah)</h4>
+            <p class="text-sm sm:text-base text-slate-700">
+              • Jika hanya <strong>1 buah</strong>: gunakan <strong>“a”</strong> atau <strong>“an”</strong> (untuk huruf awal vokal a, i, u, e, o). Contoh: <em>an apple</em> (sebuah apel), <em>an orange</em> (sebuah jeruk), <em>a banana</em> (sebuah pisang).<br>
+              • Jika <strong>lebih dari 1 buah</strong>: tambahkan <strong>-s / -es</strong> di belakangnya. Contoh: <em>two apples</em> (dua apel), <em>three bananas</em> (tiga pisang).
+            </p>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: DIALOG & AKTIVITAS EKSPLORASI KILAT -->
+        <div id="mat-panel-dialogue" class="hidden space-y-6">
+          <!-- Percakapan Sehari-hari -->
+          <div class="bg-gradient-to-r from-indigo-50 via-purple-50 to-amber-50 border-2 border-purple-300 rounded-3xl p-5">
+            <h3 class="font-display text-xl font-bold text-indigo-950 mb-3">💬 Percakapan Singkat (Short Dialogue)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 shadow-sm space-y-2">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">Contoh 1: Jawaban Ya</span>
+                <p class="text-sm sm:text-base font-bold text-indigo-950">👧 Rani: “Do you like watermelon?”</p>
+                <p class="text-xs text-slate-500">(Apakah kamu suka semangka?)</p>
+                <p class="text-sm sm:text-base font-bold text-emerald-700">👦 Doni: “Yes, I do. I like watermelon!”</p>
+                <p class="text-xs text-slate-500">(Ya, saya suka. Saya suka semangka!)</p>
+                <button onclick="speakEnglish('Do you like watermelon? Yes, I do. I like watermelon!')" class="btn-bubble btn-purple px-3.5 py-1.5 text-xs mt-1">🔊 Dengarkan Dialog</button>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 shadow-sm space-y-2">
+                <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">Contoh 2: Jawaban Tidak</span>
+                <p class="text-sm sm:text-base font-bold text-indigo-950">👦 Doni: “Do you like pineapple?”</p>
+                <p class="text-xs text-slate-500">(Apakah kamu suka nanas?)</p>
+                <p class="text-sm sm:text-base font-bold text-rose-700">👧 Rani: “No, I don't. I like grapes.”</p>
+                <p class="text-xs text-slate-500">(Tidak, saya tidak suka. Saya suka anggur.)</p>
+                <button onclick="speakEnglish('Do you like pineapple? No, I do not. I like grapes.')" class="btn-bubble btn-purple px-3.5 py-1.5 text-xs mt-1">🔊 Dengarkan Dialog</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aktivitas Interaktif: Tebak & Cocokkan Buah -->
+          <div class="bg-amber-50 border-3 border-amber-400 rounded-3xl p-5 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display text-xl font-bold text-indigo-950">🧩 Aktivitas Eksplorasi: Tebak Nama Buah!</h3>
+              <button onclick="nextQuickMatch()" class="btn-bubble btn-gold px-3.5 py-1.5 text-xs">🔄 Soal Acak Baru</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-4 flex flex-col items-center justify-center bg-white rounded-2xl p-4 border-2 border-amber-300">
+                <div id="quick-match-svg" class="w-28 h-28 flex items-center justify-center"></div>
+                <p id="quick-match-clue" class="text-xs font-bold text-purple-700 mt-1 text-center"></p>
+              </div>
+              <div class="sm:col-span-8 space-y-3">
+                <p class="font-bold text-indigo-950 text-base">Buah apakah pada gambar di samping dalam Bahasa Inggris?</p>
+                <div id="quick-match-options" class="grid grid-cols-2 gap-2.5"></div>
+                <div id="quick-match-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between items-center">
+          <button onclick="navigateTo('tujuan')" class="btn-bubble btn-purple px-5 py-2.5 text-sm">⬅️ Tujuan</button>
+          <button onclick="navigateTo('simulasi')" class="btn-bubble btn-gold px-6 py-3 text-base">Lanjut ke Simulasi Interaktif ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. HALAMAN SIMULASI INTERAKTIF ("FRUIT BASKET & SENTENCE LAB")
+         ========================================================= -->
+    <section id="sec-simulasi" class="page-section">
+      <div class="ocean-card p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4 mb-5">
+          <div>
+            <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">Praktik Langsung Sebab-Akibat</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">🧺 Simulasi: Fruit Basket & Sentence Lab</h2>
+          </div>
+          <button onclick="resetSimulation()" class="btn-bubble btn-rose px-4 py-2 text-xs sm:text-sm">
+            🔄 Kosongkan Meja
+          </button>
+        </div>
+
+        <p class="text-slate-700 text-sm sm:text-base mb-4 font-medium">
+          Pilih buah segar di rak, atur jumlah buahnya, lalu masukkan ke <strong>Keranjang Suka (I Like)</strong> atau <strong>Piring Tidak Suka (I Don't Like)</strong>. Perhatikan perubahan kalimat Bahasa Inggris dan ekspresi anak secara otomatis!
+        </p>
+
+        <!-- Panel Kontrol Manipulasi Siswa -->
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-3xl p-4 mb-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <!-- Pilih Jenis Buah -->
+            <div class="lg:col-span-7">
+              <p class="text-xs font-extrabold text-purple-900 uppercase mb-2">1️⃣ Pilih Buah Segar dari Rak:</p>
+              <div id="sim-fruit-picker" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                <!-- Tombol buah diisi via JS -->
+              </div>
+            </div>
+
+            <!-- Slider Jumlah Buah & Tombol Aksi -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-3.5 border-2 border-amber-300 space-y-3">
+              <div>
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-indigo-950 mb-1">
+                  <span>2️⃣ Jumlah Buah:</span>
+                  <span id="sim-qty-label" class="bg-amber-400 text-indigo-950 px-2.5 py-0.5 rounded-full">1 buah (Singular)</span>
+                </div>
+                <input type="range" id="sim-qty-slider" min="1" max="5" value="1" oninput="updateSimQty(this.value)" class="w-full accent-purple-600 cursor-pointer h-2.5 bg-purple-200 rounded-lg"/>
+                <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-0.5">
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="placeFruitToZone('like')" class="btn-bubble btn-emerald py-2.5 px-3 text-xs sm:text-sm flex items-center justify-center gap-1">
+                  <span>😋</span> Masukkan ke Suka
+                </button>
+                <button onclick="placeFruitToZone('dislike')" class="btn-bubble btn-rose py-2.5 px-3 text-xs sm:text-sm flex items-center justify-center gap-1">
+                  <span>😖</span> Tidak Suka
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANGGUNG VISUAL REALISTIS (SVG BERLAPIS: MEJA KAYU, KERANJANG ROTAN, PIRING KERAMIK, BUAH NYATA) -->
+        <div class="relative rounded-3xl overflow-hidden border-4 border-amber-400 shadow-2xl bg-gradient-to-b from-sky-100 via-amber-50 to-amber-200">
+          <svg id="sim-stage-svg" viewBox="0 0 900 370" class="w-full h-auto block select-none">
+            <defs>
+              <!-- Pencahayaan Dinding Hangat -->
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ede9fe"/>
+                <stop offset="65%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+              </linearGradient>
+              <!-- Tekstur Kayu Meja Realistis -->
+              <linearGradient id="woodTableGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b45309"/>
+                <stop offset="18%" stop-color="#92400e"/>
+                <stop offset="70%" stop-color="#78350f"/>
+                <stop offset="100%" stop-color="#451a03"/>
+              </linearGradient>
+              <!-- Anyaman Rotan Keranjang -->
+              <linearGradient id="basketGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="50%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+              <!-- Piring Keramik Mengilap -->
+              <radialGradient id="plateGrad" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="75%" stop-color="#f1f5f9"/>
+                <stop offset="100%" stop-color="#cbd5e1"/>
+              </radialGradient>
+              <filter id="dropShadowSoft" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1e1b4b" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+
+            <!-- Latar Dinding & Jendela Cahaya Pagi -->
+            <rect x="0" y="0" width="900" height="235" fill="url(#wallGrad)"/>
+            <rect x="60" y="25" width="160" height="145" rx="14" fill="#e0f2fe" stroke="#ffffff" stroke-width="6"/>
+            <line x1="140" y1="25" x2="140" y2="170" stroke="#ffffff" stroke-width="5"/>
+            <line x1="60" y1="98" x2="220" y2="98" stroke="#ffffff" stroke-width="5"/>
+            <!-- Berkas Cahaya Matahari -->
+            <polygon points="60,25 220,25 360,235 120,235" fill="#ffffff" opacity="0.26"/>
+
+            <!-- Permukaan Meja Kayu Realistis -->
+            <rect x="0" y="230" width="900" height="140" fill="url(#woodTableGrad)"/>
+            <line x1="0" y1="230" x2="900" y2="230" stroke="#fbbf24" stroke-width="3" opacity="0.6"/>
+            <!-- Serat Kayu Halus -->
+            <path d="M20 255 Q240 248 480 258 T880 252" fill="none" stroke="#451a03" stroke-width="2" opacity="0.35"/>
+            <path d="M10 295 Q300 305 600 290 T890 300" fill="none" stroke="#451a03" stroke-width="2.5" opacity="0.3"/>
+            <path d="M40 338 Q350 328 650 342 T870 335" fill="none" stroke="#451a03" stroke-width="2" opacity="0.35"/>
+
+            <!-- KARAKTER ANAK DI TENGAH MEJA (EKSPRESI BERUBAH SESUAI AKSI) -->
+            <g transform="translate(450, 145)">
+              <!-- Badan Baju Ungu -->
+              <path d="M-55 85 C-55 42, 55 42, 55 85 Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5"/>
+              <path d="M-20 46 L0 64 L20 46" fill="#fbbf24"/>
+              <!-- Kepala -->
+              <circle cx="0" cy="8" r="42" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+              <!-- Rambut -->
+              <path d="M-42 6 C-44 -34, 44 -34, 42 6 C34 -14, -34 -14, -42 6 Z" fill="#1e1b4b"/>
+              <!-- Mata -->
+              <circle cx="-15" cy="4" r="5" fill="#1e1b4b"/>
+              <circle cx="15" cy="4" r="5" fill="#1e1b4b"/>
+              <circle cx="-13.5" cy="2.5" r="1.8" fill="#ffffff"/>
+              <circle cx="16.5" cy="2.5" r="1.8" fill="#ffffff"/>
+              <!-- Pipi -->
+              <ellipse cx="-22" cy="15" rx="6" ry="3.5" fill="#fb7185" opacity="0.6"/>
+              <ellipse cx="22" cy="15" rx="6" ry="3.5" fill="#fb7185" opacity="0.6"/>
+              <!-- Mulut Dinamis -->
+              <path id="sim-kid-mouth" d="M-12 20 Q0 32 12 20" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- ZONA KIRI: KERANJANG ANYAMAN ROTAN ("I LIKE") -->
+            <g id="zone-like-group" onclick="placeFruitToZone('like')" class="cursor-pointer" filter="url(#dropShadowSoft)">
+              <ellipse cx="220" cy="322" rx="135" ry="20" fill="#290f02" opacity="0.45"/>
+              <!-- Bagian Dalam Keranjang -->
+              <ellipse cx="220" cy="238" rx="125" ry="28" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+              <!-- Container Buah Suka (Dirender via JS) -->
+              <g id="sim-like-fruits-layer"></g>
+              <!-- Dinding Depan Keranjang Rotan -->
+              <path d="M95 238 L122 316 C125 325, 315 325, 318 316 L345 238 C280 256, 160 256, 95 238 Z" fill="url(#basketGrad)" stroke="#78350f" stroke-width="2.5"/>
+              <!-- Detail Tekstur Anyaman Rotan -->
+              <path d="M104 260 Q220 278 336 260 M112 284 Q220 302 328 284 M150 248 L162 320 M195 252 L200 322 M245 252 L240 322 M290 248 L278 320" fill="none" stroke="#78350f" stroke-width="2" opacity="0.55"/>
+              <!-- Label Papan Kayu Keranjang -->
+              <rect x="145" y="266" width="150" height="32" rx="12" fill="#10b981" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="220" y="287" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="15">😋 I LIKE (SUKA)</text>
+            </g>
+
+            <!-- ZONA KANAN: PIRING KERAMIK ("I DON'T LIKE") -->
+            <g id="zone-dislike-group" onclick="placeFruitToZone('dislike')" class="cursor-pointer" filter="url(#dropShadowSoft)">
+              <ellipse cx="680" cy="316" rx="135" ry="22" fill="#290f02" opacity="0.45"/>
+              <!-- Piring Keramik -->
+              <ellipse cx="680" cy="292" rx="132" ry="34" fill="url(#plateGrad)" stroke="#94a3b8" stroke-width="2.5"/>
+              <ellipse cx="680" cy="290" rx="96" ry="22" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Container Buah Tidak Suka (Dirender via JS) -->
+              <g id="sim-dislike-fruits-layer"></g>
+              <!-- Label Piring -->
+              <rect x="595" y="314" width="170" height="32" rx="12" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="680" y="335" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">😖 I DON'T LIKE</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- PANEL HASIL PENYUSUNAN KALIMAT & PENJELASAN ILMIAH/BAHASA -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-gradient-to-r from-indigo-950 via-purple-900 to-indigo-950 text-white rounded-3xl p-5 border-2 border-amber-400 shadow-xl">
+          <div class="md:col-span-8 space-y-1.5">
+            <span class="bg-amber-400 text-indigo-950 text-xs font-extrabold px-3 py-0.5 rounded-full uppercase">Hasil Kalimat Bahasa Inggris</span>
+            <h3 id="sim-result-english" class="font-display text-2xl sm:text-3xl font-bold text-amber-300">
+              “I like an apple.”
+            </h3>
+            <p id="sim-result-indo" class="text-purple-100 text-sm sm:text-base font-semibold">
+              Artinya: Saya suka sebuah apel.
+            </p>
+            <p id="sim-result-grammar" class="text-xs sm:text-sm text-amber-100/90 bg-white/10 rounded-xl p-2.5 border border-white/15 mt-2">
+              📘 <strong>Penjelasan:</strong> Kata <em>“apple”</em> diawali bunyi huruf vokal (a), sehingga untuk 1 buah menggunakan <strong>“an apple”</strong>.
+            </p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-2.5">
+            <button onclick="speakSimSentence()" class="btn-bubble btn-gold py-3.5 px-5 text-base flex items-center justify-center gap-2">
+              <span>🔊</span> Ucapkan Kalimat
+            </button>
+            <p class="text-[11px] text-center text-purple-200">Klik tombol untuk mendengarkan pelafalan Bahasa Inggrisnya!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. HALAMAN GAME EDUKASI ("FRUIT CATCHER DASH")
+         ========================================================= -->
+    <section id="sec-game" class="page-section">
+      <div class="ocean-card p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4 mb-4">
+          <div>
+            <span class="bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full">Bermain Sambil Belajar</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">🎮 Game Edukasi: Fruit Catcher Dash</h2>
+          </div>
+
+          <!-- Papan Skor, Nyawa & Waktu -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div class="bg-amber-100 border-2 border-amber-400 px-3.5 py-1.5 rounded-2xl font-display font-bold text-indigo-950 text-sm sm:text-base">
+              ⭐ Skor: <span id="game-score">0</span>
+            </div>
+            <div class="bg-rose-100 border-2 border-rose-300 px-3.5 py-1.5 rounded-2xl font-display font-bold text-rose-700 text-sm sm:text-base">
+              ❤️ Nyawa: <span id="game-lives">❤️❤️❤️</span>
+            </div>
+            <div class="bg-purple-100 border-2 border-purple-300 px-3.5 py-1.5 rounded-2xl font-display font-bold text-purple-900 text-sm sm:text-base">
+              ⏱️ <span id="game-timer">45</span>s
+            </div>
+          </div>
+        </div>
+
+        <!-- Misi Target Buah -->
+        <div class="bg-gradient-to-r from-violet-700 to-indigo-800 text-white rounded-2xl p-3.5 mb-4 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-2 shadow-md">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🎯</span>
+            <div>
+              <p class="text-xs text-amber-200 font-bold uppercase">Tangkap Buah Sesuai Perintah:</p>
+              <p id="game-target-prompt" class="font-display text-lg sm:text-2xl font-bold text-white">
+                Klik “Mulai Permainan” untuk bermain!
+              </p>
+            </div>
+          </div>
+          <button id="btn-game-speak" onclick="speakGameTarget()" class="btn-bubble btn-gold px-3.5 py-1.5 text-xs hidden">
+            🔊 Dengar Perintah
+          </button>
+        </div>
+
+        <!-- Arena Canvas Game -->
+        <div class="relative w-full rounded-3xl overflow-hidden border-4 border-amber-400 shadow-2xl bg-gradient-to-b from-indigo-950 via-purple-900 to-violet-950">
+          <canvas id="fruit-game-canvas" class="w-full h-[360px] sm:h-[410px] block touch-none"></canvas>
+
+          <!-- Overlay Mulai / Selesai Game -->
+          <div id="game-overlay" class="absolute inset-0 bg-indigo-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+            <div id="game-overlay-icon" class="text-5xl mb-2">🧺🍎🍌</div>
+            <h3 id="game-overlay-title" class="font-display text-2xl sm:text-4xl font-bold text-amber-300 mb-2">
+              Siap Menangkap Buah?
+            </h3>
+            <p id="game-overlay-desc" class="text-purple-100 text-sm sm:text-base max-w-md mb-5">
+              Gerakkan keranjang ke kiri dan kanan untuk menangkap buah yang sesuai dengan perintah Bahasa Inggris. Hindari buah yang salah!
+            </p>
+            <div id="game-stars-result" class="text-3xl mb-4 hidden">⭐⭐⭐</div>
+            <button onclick="startFruitGame()" class="btn-bubble btn-gold px-7 py-3.5 text-base sm:text-lg">
+              🚀 Mulai Permainan
+            </button>
+          </div>
+        </div>
+
+        <!-- Kontrol Sentuh Ramah Anak di Bawah Canvas -->
+        <div class="mt-4 flex items-center justify-center gap-4">
+          <button onpointerdown="setGameMove(-1)" onpointerup="setGameMove(0)" onpointerleave="setGameMove(0)" class="btn-bubble btn-purple px-7 py-3.5 text-lg select-none">
+            ⬅️ Geser Kiri
+          </button>
+          <button onpointerdown="setGameMove(1)" onpointerup="setGameMove(0)" onpointerleave="setGameMove(0)" class="btn-bubble btn-purple px-7 py-3.5 text-lg select-none">
+            Geser Kanan ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. HALAMAN CONTOH SOAL & PEMBAHASAN
+         ========================================================= -->
+    <section id="sec-contoh" class="page-section">
+      <div class="ocean-card p-5 sm:p-8">
+        <div class="border-b-2 border-purple-100 pb-4 mb-6">
+          <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">Latihan Terbimbing</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">💡 Contoh Soal & Pembahasan Langkah demi Langkah</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Pelajari contoh soal berikut sebelum mengerjakan Kuis Evaluasi agar nilaimu 100!</p>
+        </div>
+
+        <div id="examples-container" class="space-y-5">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <div class="mt-8 flex justify-between items-center">
+          <button onclick="navigateTo('game')" class="btn-bubble btn-purple px-5 py-2.5 text-sm">⬅️ Game Edukasi</button>
+          <button onclick="navigateTo('kuis')" class="btn-bubble btn-gold px-6 py-3 text-base">Mulai Kuis Evaluasi (10 Soal) 🏆</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. HALAMAN KUIS EVALUASI & SERTIFIKAT DIGITAL
+         ========================================================= -->
+    <section id="sec-kuis" class="page-section">
+      <div class="ocean-card p-5 sm:p-8">
+        <!-- Header Kuis -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4 mb-5">
+          <div>
+            <span class="bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full">Evaluasi Mandiri • 10 Soal</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">🏆 Kuis Evaluasi: I Like Fruits</h2>
+          </div>
+          <div id="quiz-progress-badge" class="bg-amber-400 text-indigo-950 font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base shadow">
+            Soal 1 dari 10
+          </div>
+        </div>
+
+        <!-- AREA SOAL AKTIF -->
+        <div id="quiz-active-box" class="space-y-5">
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden border border-purple-200">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-purple-600 to-amber-500 transition-all duration-300" style="width: 10%"></div>
+          </div>
+
+          <!-- Kartu Pertanyaan -->
+          <div class="bg-gradient-to-b from-purple-50 to-white border-2 border-purple-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span id="quiz-difficulty-tag" class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">Level: Mudah</span>
+              <button onclick="speakCurrentQuiz()" class="btn-bubble btn-purple px-3 py-1 text-xs">🔊 Bacakan Soal</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div id="quiz-visual-box" class="md:col-span-4 flex items-center justify-center bg-white rounded-2xl p-4 border-2 border-amber-200 min-h-[135px]">
+                <!-- Ilustrasi SVG soal -->
+              </div>
+              <div class="md:col-span-8">
+                <p id="quiz-question-text" class="font-display text-xl sm:text-2xl font-bold text-indigo-950 leading-snug">
+                  Memuat pertanyaan...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilihan Ganda A, B, C, D -->
+          <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Tombol Opsi A, B, C, D -->
+          </div>
+
+          <!-- Umpan Balik Instan Ramah Anak -->
+          <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 border-2 shadow-md">
+            <div class="flex items-start gap-3">
+              <span id="quiz-feedback-icon" class="text-3xl">🌟</span>
+              <div class="flex-1">
+                <h4 id="quiz-feedback-title" class="font-display text-lg font-bold">Hebat! Jawabanmu Benar!</h4>
+                <p id="quiz-feedback-explanation" class="text-sm sm:text-base mt-1"></p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="btn-bubble btn-gold px-6 py-2.5 text-sm sm:text-base">
+                Soal Berikutnya ➡️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AREA HASIL AKHIR & SERTIFIKAT DIGITAL -->
+        <div id="quiz-result-box" class="hidden space-y-6">
+          <div class="bg-gradient-to-br from-purple-900 via-indigo-900 to-violet-950 text-white rounded-3xl p-6 border-4 border-amber-400 text-center shadow-2xl">
+            <div class="text-5xl mb-2">🎉🏆🎉</div>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold text-amber-300">Selamat! Kuis Selesai!</h3>
+            <p id="quiz-motivation-msg" class="text-purple-100 text-base sm:text-lg mt-2 max-w-xl mx-auto">
+              Luar biasa! Kamu sudah menguasai materi I Like Fruits dengan sangat baik!
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-5">
+              <div class="bg-white/15 rounded-2xl p-3 border border-amber-300/40">
+                <p class="text-xs text-amber-200 font-bold">NILAI AKHIR</p>
+                <p id="res-final-score" class="font-display text-3xl sm:text-4xl font-bold text-amber-300">100</p>
+              </div>
+              <div class="bg-emerald-500/25 rounded-2xl p-3 border border-emerald-300/40">
+                <p class="text-xs text-emerald-200 font-bold">BENAR</p>
+                <p id="res-correct-count" class="font-display text-3xl sm:text-4xl font-bold text-emerald-300">10</p>
+              </div>
+              <div class="bg-rose-500/25 rounded-2xl p-3 border border-rose-300/40">
+                <p class="text-xs text-rose-200 font-bold">SALAH</p>
+                <p id="res-wrong-count" class="font-display text-3xl sm:text-4xl font-bold text-rose-300">0</p>
+              </div>
+            </div>
+
+            <!-- Rekap Nomor Soal -->
+            <div class="mt-5">
+              <p class="text-xs font-bold text-purple-200 uppercase mb-2">Rekap Jawaban Per Nomor:</p>
+              <div id="res-recap-pills" class="flex flex-wrap justify-center gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Input Nama jika siswa belum mengisi di Beranda -->
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <label class="text-sm font-extrabold text-indigo-950">✏️ Ubah/Isi Nama pada Piagam:</label>
+            <div class="flex w-full sm:w-auto gap-2">
+              <input type="text" id="cert-name-input" placeholder="Nama Lengkap Siswa" class="flex-1 sm:w-64 px-3.5 py-2 rounded-xl border-2 border-purple-300 font-bold text-indigo-950 bg-white"/>
+              <button onclick="updateCertificateName()" class="btn-bubble btn-purple px-4 py-2 text-xs sm:text-sm">Perbarui Piagam</button>
+            </div>
+          </div>
+
+          <!-- PIAGAM / SERTIFIKAT DIGITAL -->
+          <div id="certificate-printable" class="relative bg-gradient-to-br from-amber-50 via-white to-purple-50 border-8 border-double border-amber-500 rounded-3xl p-6 sm:p-10 shadow-2xl text-center overflow-hidden">
+            <!-- Ornamen Sudut -->
+            <div class="absolute top-3 left-3 text-2xl opacity-70">🌟</div>
+            <div class="absolute top-3 right-3 text-2xl opacity-70">🌟</div>
+            <div class="absolute bottom-3 left-3 text-2xl opacity-70">🍎</div>
+            <div class="absolute bottom-3 right-3 text-2xl opacity-70">🍌</div>
+
+            <div class="inline-block bg-purple-700 text-amber-300 font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full tracking-widest uppercase mb-2">
+              SDN UJUNGALANG 01 • TAHUN PELAJARAN 2026/2027
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl font-bold text-indigo-950 tracking-wide">
+              PIAGAM PENGHARGAAN
+            </h3>
+            <p class="text-sm sm:text-base font-bold text-purple-700 mt-1">Diberikan dengan bangga kepada:</p>
+
+            <div class="my-4 py-2 border-b-2 border-dashed border-amber-400 max-w-lg mx-auto">
+              <p id="cert-display-name" class="font-display text-2xl sm:text-4xl font-bold text-purple-800">
+                Siswa Hebat Kelas II
+              </p>
+            </div>
+
+            <p class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+              Telah menyelesaikan pembelajaran dan evaluasi interaktif Mata Pelajaran <strong>Bahasa Inggris (Kelas II / Fase A)</strong> materi pokok <strong>“I LIKE FRUITS”</strong> dengan predikat <strong id="cert-predicate" class="text-emerald-700">SANGAT BAIK</strong> dan perolehan nilai <strong id="cert-score-badge" class="text-purple-800">100</strong>.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row items-center justify-around gap-6 pt-2">
+              <div class="text-center">
+                <div class="w-16 h-16 mx-auto rounded-full bg-amber-400 border-4 border-amber-200 flex items-center justify-center shadow-md text-2xl">
+                  🏅
+                </div>
+                <p class="text-xs font-extrabold text-amber-800 mt-1">Lencana Bintang Bahasa Inggris</p>
+              </div>
+
+              <div class="text-center">
+                <p class="text-xs font-bold text-slate-600">Guru Kelas / Pengajar,</p>
+                <p class="font-display text-lg font-bold text-purple-800 italic mt-3 mb-1">Runiyati Fransiska</p>
+                <div class="w-48 h-0.5 bg-indigo-950 mx-auto"></div>
+                <p class="text-sm font-extrabold text-indigo-950 mt-1">Runiyati Fransiska, S.Pd</p>
+                <p class="text-xs font-semibold text-slate-500">SDN UJUNGALANG 01</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Akhir -->
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="restartQuiz()" class="btn-bubble btn-purple px-6 py-3 text-base">
+              🔄 Ulangi Kuis
+            </button>
+            <button onclick="window.print()" class="btn-bubble btn-gold px-6 py-3 text-base">
+              🖨️ Cetak / Simpan Piagam
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 text-center text-violet-200 text-xs sm:text-sm mt-8 px-4">
+    <p class="font-bold">Media Pembelajaran Interaktif Bahasa Inggris Kelas II (Fase A) • SDN UJUNGALANG 01</p>
+    <p class="text-amber-300/90 mt-0.5">Disusun untuk Pembelajaran Bermakna oleh Runiyati Fransiska, S.Pd</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT LENGKAP: SVG REALISTIS, AUDIO, SIMULASI, GAME & KUIS
+       ========================================================= -->
+  <script>
+    /* =====================================================================
+       1. DATA MASTER BUAH-BUAHAN & ILUSTRASI SVG REALISTIS BERLAPIS
+       ===================================================================== */
+    const FRUITS_DATA = [
+      {
+        id: 'apple',
+        en: 'Apple',
+        plural: 'Apples',
+        article: 'an',
+        phonetic: '/ˈæp.əl/ (dibaca: e-pel)',
+        indo: 'Apel',
+        colorIndo: 'Merah segar',
+        tasteIndo: 'Manis & renyah',
+        clue: 'Berwarna merah mengilap, rasanya manis dan renyah!',
+        emoji: '🍎'
+      },
+      {
+        id: 'banana',
+        en: 'Banana',
+        plural: 'Bananas',
+        article: 'a',
+        phonetic: '/bəˈnɑː.nə/ (dibaca: be-na-na)',
+        indo: 'Pisang',
+        colorIndo: 'Kuning cerah',
+        tasteIndo: 'Manis & lembut',
+        clue: 'Kulitnya kuning cerah, bentuknya melengkung panjang!',
+        emoji: '🍌'
+      },
+      {
+        id: 'orange',
+        en: 'Orange',
+        plural: 'Oranges',
+        article: 'an',
+        phonetic: '/ˈɒr.ɪndʒ/ (dibaca: o-rinj)',
+        indo: 'Jeruk',
+        colorIndo: 'Jingga / Oranye',
+        tasteIndo: 'Manis segar sedikit asam',
+        clue: 'Bulat berwarna jingga dengan kulit berpori kaya vitamin C!',
+        emoji: '🍊'
+      },
+      {
+        id: 'mango',
+        en: 'Mango',
+        plural: 'Mangoes',
+        article: 'a',
+        phonetic: '/ˈmæŋ.ɡəʊ/ (dibaca: meng-go)',
+        indo: 'Mangga',
+        colorIndo: 'Hijau kekuningan',
+        tasteIndo: 'Sangat manis & harum',
+        clue: 'Bentuknya lonjong berujung runcing, daging buahnya kuning manis!',
+        emoji: '🥭'
+      },
+      {
+        id: 'strawberry',
+        en: 'Strawberry',
+        plural: 'Strawberries',
+        article: 'a',
+        phonetic: '/ˈstrɔː.bər.i/ (dibaca: stro-be-ri)',
+        indo: 'Stroberi',
+        colorIndo: 'Merah berbintik',
+        tasteIndo: 'Asam manis segar',
+        clue: 'Buah merah mungil dengan bintik-bintik biji kecil di kulitnya!',
+        emoji: '🍓'
+      },
+      {
+        id: 'watermelon',
+        en: 'Watermelon',
+        plural: 'Watermelons',
+        article: 'a',
+        phonetic: '/ˈwɔː.təˌmel.ən/ (dibaca: wo-ter-me-len)',
+        indo: 'Semangka',
+        colorIndo: 'Hijau di luar, merah di dalam',
+        tasteIndo: 'Manis & banyak air',
+        clue: 'Buah besar berkulit hijau loreng, dagingnya merah berair!',
+        emoji: '🍉'
+      },
+      {
+        id: 'pineapple',
+        en: 'Pineapple',
+        plural: 'Pineapples',
+        article: 'a',
+        phonetic: '/ˈpaɪnˌæp.əl/ (dibaca: pain-e-pel)',
+        indo: 'Nanas',
+        colorIndo: 'Kuning keemasan',
+        tasteIndo: 'Manis & asam segar',
+        clue: 'Kulitnya bersisik kuning keemasan dan punya mahkota daun hijau di atasnya!',
+        emoji: '🍍'
+      },
+      {
+        id: 'grapes',
+        en: 'Grapes',
+        plural: 'Grapes',
+        article: 'some',
+        phonetic: '/ɡreɪps/ (dibaca: greips)',
+        indo: 'Anggur',
+        colorIndo: 'Ungu tua mengilap',
+        tasteIndo: 'Manis segar',
+        clue: 'Buah bulat kecil-kecil berwarna ungu yang tumbuh bergerombol!',
+        emoji: '🍇'
+      }
+    ];
+
+    /**
+     * Generator SVG Buah Realistis Multi-Lapis (Gradasi, Bayangan, Kilau Cahaya, Tekstur Kulit & Urat Daun)
+     */
+    function getRealisticFruitSVG(id, sizeClass = "w-24 h-24") {
+      const uid = id + "_" + Math.random().toString(36).substring(2, 7);
+      switch (id) {
+        case 'apple':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <radialGradient id="appGrad_${uid}" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fca5a5"/>
+                <stop offset="30%" stop-color="#ef4444"/>
+                <stop offset="75%" stop-color="#b91c1c"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </radialGradient>
+              <linearGradient id="leafGrad_${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#86efac"/>
+                <stop offset="50%" stop-color="#16a34a"/>
+                <stop offset="100%" stop-color="#14532d"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="108" rx="32" ry="6" fill="#000" opacity="0.18"/>
+            <!-- Tangkai Kayu -->
+            <path d="M58 34 C57 22, 62 15, 67 13" fill="none" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Daun Bertulang Nyata -->
+            <path d="M61 24 C74 10, 96 14, 94 28 C82 35, 68 31, 61 24 Z" fill="url(#leafGrad_${uid})" stroke="#14532d" stroke-width="1"/>
+            <path d="M62 24 Q78 21 92 27 M73 22 L77 17 M81 23 L85 19" fill="none" stroke="#bbf7d0" stroke-width="1.1" stroke-linecap="round"/>
+            <!-- Badan Apel Realistis -->
+            <path d="M60 36 C44 26, 20 36, 22 66 C24 94, 44 106, 60 101 C76 106, 96 94, 98 66 C100 36, 76 26, 60 36 Z" fill="url(#appGrad_${uid})"/>
+            <!-- Cekungan Tangkai -->
+            <path d="M47 37 Q60 44 73 37" fill="none" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            <!-- Kilau Cahaya Alami -->
+            <ellipse cx="38" cy="54" rx="7" ry="15" transform="rotate(-18 38 54)" fill="#ffffff" opacity="0.5"/>
+            <circle cx="34" cy="73" r="3" fill="#ffffff" opacity="0.4"/>
+          </svg>`;
+
+        case 'banana':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <linearGradient id="banGrad_${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="45%" stop-color="#facc15"/>
+                <stop offset="85%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#a16207"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="108" rx="38" ry="6" fill="#000" opacity="0.18"/>
+            <!-- Pisang Belakang -->
+            <path d="M34 26 C24 58, 38 92, 86 96 C94 96, 98 90, 93 85 C58 76, 44 50, 44 24 Z" fill="#ca8a04" stroke="#854d0e" stroke-width="1"/>
+            <!-- Pisang Utama Realistis -->
+            <path d="M28 22 C16 60, 36 100, 96 98 C102 97, 105 90, 99 86 C56 80, 40 50, 40 20 Z" fill="url(#banGrad_${uid})" stroke="#ca8a04" stroke-width="1.2"/>
+            <!-- Ujung Cokelat & Tangkai -->
+            <path d="M28 22 L40 20 L38 13 L30 14 Z" fill="#78350f"/>
+            <circle cx="100" cy="92" r="3.5" fill="#451a03"/>
+            <!-- Garis Tulang Kulit Pisang & Highlight -->
+            <path d="M33 28 C25 58, 43 87, 92 91" fill="none" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            <path d="M36 26 C30 55, 48 83, 94 88" fill="none" stroke="#a16207" stroke-width="1.3" opacity="0.45"/>
+          </svg>`;
+
+        case 'orange':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <radialGradient id="orgGrad_${uid}" cx="35%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#fed7aa"/>
+                <stop offset="30%" stop-color="#fb923c"/>
+                <stop offset="72%" stop-color="#ea580c"/>
+                <stop offset="100%" stop-color="#9a3412"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="60" cy="108" rx="32" ry="6" fill="#000" opacity="0.18"/>
+            <circle cx="60" cy="64" r="39" fill="url(#orgGrad_${uid})"/>
+            <!-- Pori-pori Kulit Jeruk Realistis -->
+            <g fill="#7c2d12" opacity="0.35">
+              <circle cx="48" cy="52" r="1.1"/><circle cx="66" cy="48" r="1.2"/><circle cx="78" cy="62" r="1.1"/>
+              <circle cx="54" cy="74" r="1.2"/><circle cx="70" cy="78" r="1.1"/><circle cx="42" cy="68" r="1"/>
+              <circle cx="62" cy="64" r="1.1"/><circle cx="76" cy="50" r="1"/><circle cx="58" cy="88" r="1.1"/>
+            </g>
+            <!-- Kelopak Hijau & Daun -->
+            <path d="M54 26 L60 21 L66 26 L62 29 L58 29 Z" fill="#15803d"/>
+            <path d="M60 22 C72 10, 92 12, 90 25 C78 30, 66 27, 60 22 Z" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+            <path d="M61 22 Q75 19 88 24" fill="none" stroke="#dcfce7" stroke-width="1.2"/>
+            <!-- Kilau -->
+            <ellipse cx="42" cy="48" rx="8" ry="13" transform="rotate(-25 42 48)" fill="#ffffff" opacity="0.45"/>
+          </svg>`;
+
+        case 'mango':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <linearGradient id="manGrad_${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="35%" stop-color="#facc15"/>
+                <stop offset="75%" stop-color="#84cc16"/>
+                <stop offset="100%" stop-color="#3f6212"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="108" rx="32" ry="6" fill="#000" opacity="0.18"/>
+            <path d="M62 22 L62 12" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+            <path d="M62 18 C78 10, 96 18, 90 28 C78 30, 68 24, 62 18 Z" fill="#16a34a" stroke="#14532d" stroke-width="1"/>
+            <!-- Bentuk Mangga Harum Manis Realistis -->
+            <path d="M60 22 C34 24, 24 54, 34 80 C44 102, 74 108, 86 92 C96 78, 88 46, 76 30 C71 23, 66 22, 60 22 Z" fill="url(#manGrad_${uid})"/>
+            <ellipse cx="45" cy="52" rx="7" ry="18" transform="rotate(-15 45 52)" fill="#ffffff" opacity="0.4"/>
+          </svg>`;
+
+        case 'strawberry':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <radialGradient id="strGrad_${uid}" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#fda4af"/>
+                <stop offset="35%" stop-color="#f43f5e"/>
+                <stop offset="80%" stop-color="#be123c"/>
+                <stop offset="100%" stop-color="#881337"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="60" cy="108" rx="26" ry="5" fill="#000" opacity="0.18"/>
+            <!-- Badan Stroberi -->
+            <path d="M60 32 C34 32, 24 52, 34 76 C42 94, 54 104, 60 104 C66 104, 78 94, 86 76 C96 52, 86 32, 60 32 Z" fill="url(#strGrad_${uid})"/>
+            <!-- Bintik Biji Kuning Realistis -->
+            <g fill="#fde047">
+              <ellipse cx="45" cy="52" rx="1.6" ry="2.5"/><ellipse cx="60" cy="48" rx="1.6" ry="2.5"/><ellipse cx="75" cy="52" rx="1.6" ry="2.5"/>
+              <ellipse cx="40" cy="66" rx="1.6" ry="2.5"/><ellipse cx="53" cy="64" rx="1.6" ry="2.5"/><ellipse cx="67" cy="64" rx="1.6" ry="2.5"/><ellipse cx="80" cy="66" rx="1.6" ry="2.5"/>
+              <ellipse cx="47" cy="79" rx="1.5" ry="2.3"/><ellipse cx="60" cy="78" rx="1.5" ry="2.3"/><ellipse cx="73" cy="79" rx="1.5" ry="2.3"/>
+              <ellipse cx="54" cy="91" rx="1.4" ry="2.1"/><ellipse cx="66" cy="91" rx="1.4" ry="2.1"/>
+            </g>
+            <!-- Mahkota Daun Hijau -->
+            <path d="M60 16 L60 30 M34 34 L48 38 L42 46 L55 40 L60 48 L65 40 L78 46 L72 38 L86 34 L70 30 L60 22 L50 30 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.2" stroke-linejoin="round"/>
+            <ellipse cx="43" cy="48" rx="4.5" ry="9" transform="rotate(-20 43 48)" fill="#ffffff" opacity="0.45"/>
+          </svg>`;
+
+        case 'watermelon':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <radialGradient id="wmRed_${uid}" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fb7185"/>
+                <stop offset="55%" stop-color="#e11d48"/>
+                <stop offset="100%" stop-color="#9f1239"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="60" cy="106" rx="42" ry="6" fill="#000" opacity="0.18"/>
+            <!-- Kulit Hijau Luar -->
+            <path d="M14 52 C14 88, 36 102, 60 102 C84 102, 106 88, 106 52 Z" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>
+            <!-- Lapisan Putih Kulit -->
+            <path d="M19 52 C19 83, 38 96, 60 96 C82 96, 101 83, 101 52 Z" fill="#ecfccb"/>
+            <!-- Daging Merah Segar -->
+            <path d="M23 52 C23 79, 40 91, 60 91 C80 91, 97 79, 97 52 Z" fill="url(#wmRed_${uid})"/>
+            <!-- Biji Hitam Realistis -->
+            <g fill="#1e1b4b">
+              <ellipse cx="42" cy="64" rx="2" ry="3.2" transform="rotate(-15 42 64)"/>
+              <ellipse cx="60" cy="62" rx="2" ry="3.2"/>
+              <ellipse cx="78" cy="64" rx="2" ry="3.2" transform="rotate(15 78 64)"/>
+              <ellipse cx="50" cy="77" rx="2" ry="3.2" transform="rotate(-10 50 77)"/>
+              <ellipse cx="70" cy="77" rx="2" ry="3.2" transform="rotate(10 70 77)"/>
+            </g>
+            <line x1="28" y1="56" x2="90" y2="56" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+          </svg>`;
+
+        case 'pineapple':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <radialGradient id="pinGrad_${uid}" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="55%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="60" cy="110" rx="28" ry="5" fill="#000" opacity="0.18"/>
+            <!-- Mahkota Daun Nanas Tajam -->
+            <path d="M60 10 L52 38 L68 38 Z" fill="#15803d"/>
+            <path d="M44 16 L46 42 L58 38 Z" fill="#16a34a"/>
+            <path d="M76 16 L62 38 L74 42 Z" fill="#16a34a"/>
+            <path d="M34 26 L44 44 L54 40 Z" fill="#22c55e"/>
+            <path d="M86 26 L66 40 L76 44 Z" fill="#22c55e"/>
+            <!-- Badan Nanas -->
+            <ellipse cx="60" cy="72" rx="28" ry="35" fill="url(#pinGrad_${uid})" stroke="#b45309" stroke-width="1.5"/>
+            <!-- Pola Sisik Silang Realistis -->
+            <path d="M38 54 L80 88 M35 70 L68 100 M48 42 L84 74 M82 54 L40 88 M85 70 L52 100 M72 42 L36 74" stroke="#92400e" stroke-width="1.6" opacity="0.55"/>
+            <g fill="#78350f" opacity="0.65">
+              <circle cx="60" cy="56" r="1.8"/><circle cx="48" cy="66" r="1.8"/><circle cx="72" cy="66" r="1.8"/>
+              <circle cx="60" cy="76" r="1.8"/><circle cx="48" cy="86" r="1.8"/><circle cx="72" cy="86" r="1.8"/>
+            </g>
+          </svg>`;
+
+        case 'grapes':
+          return `
+          <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-md">
+            <defs>
+              <radialGradient id="grpGrad_${uid}" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#d8b4fe"/>
+                <stop offset="40%" stop-color="#9333ea"/>
+                <stop offset="85%" stop-color="#581c87"/>
+                <stop offset="100%" stop-color="#3b0764"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="60" cy="110" rx="26" ry="5" fill="#000" opacity="0.18"/>
+            <!-- Tangkai & Daun Anggur -->
+            <path d="M60 32 L60 15 L72 12" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M60 22 C44 10, 28 18, 34 30 C44 34, 54 28, 60 22 Z" fill="#16a34a" stroke="#14532d" stroke-width="1"/>
+            <!-- Rangkaian Buah Anggur Berlapis -->
+            <g fill="url(#grpGrad_${uid})" stroke="#3b0764" stroke-width="1">
+              <circle cx="44" cy="44" r="12"/><circle cx="60" cy="42" r="12"/><circle cx="76" cy="44" r="12"/>
+              <circle cx="38" cy="60" r="12"/><circle cx="53" cy="58" r="12"/><circle cx="68" cy="58" r="12"/><circle cx="82" cy="60" r="12"/>
+              <circle cx="45" cy="75" r="12"/><circle cx="60" cy="74" r="12"/><circle cx="75" cy="75" r="12"/>
+              <circle cx="52" cy="90" r="11.5"/><circle cx="68" cy="90" r="11.5"/>
+              <circle cx="60" cy="101" r="11"/>
+            </g>
+            <!-- Kilau Tiap Butir Anggur -->
+            <g fill="#ffffff" opacity="0.55">
+              <circle cx="40" cy="40" r="2.5"/><circle cx="56" cy="38" r="2.5"/><circle cx="72" cy="40" r="2.5"/>
+              <circle cx="49" cy="54" r="2.5"/><circle cx="64" cy="54" r="2.5"/><circle cx="56" cy="70" r="2.5"/>
+              <circle cx="56" cy="97" r="2.2"/>
+            </g>
+          </svg>`;
+      }
+    }
+
+    /* =====================================================================
+       2. AUDIO ENGINE (WEB AUDIO API + TEXT-TO-SPEECH BAHASA INGGRIS)
+       ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Suara ON';
+        playBubbleSound();
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Suara OFF';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    // Suara Gelembung / Klik Tombol
+    function playBubbleSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (e) {}
+    }
+
+    // Suara Jawaban Benar (Lonceng Ceria)
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = ctx.currentTime + i * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.18, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    // Suara Jawaban Salah (Lembut)
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(165, now + 0.24);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } catch (e) {}
+    }
+
+    // Suara Selebrasi Selesai
+    function playCelebrationSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        melody.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const start = ctx.currentTime + i * 0.11;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.2, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    // Pelafalan Bahasa Inggris (Text-to-Speech)
+    function speakEnglish(text) {
+      playBubbleSound();
+      if (!soundEnabled) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.85; // Sedikit perlahan agar jelas untuk anak Kelas 2 SD
+        utter.pitch = 1.08;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    /* =====================================================================
+       3. EFEK VISUAL DUNIA BAWAH LAUT & RIPLES TOMBOL
+       ===================================================================== */
+    function initOceanDecorations() {
+      const container = document.getElementById('ocean-ambient-layer');
+      // Gelembung melayang lembut
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble-bg';
+        const size = 10 + Math.random() * 24;
+        b.style.width = size + 'px';
+        b.style.height = size + 'px';
+        b.style.left = Math.random() * 100 + 'vw';
+        b.style.animationDuration = (9 + Math.random() * 11) + 's';
+        b.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(b);
+      }
+
+      // Daun berguguran perlahan
+      for (let i = 0; i < 9; i++) {
+        const leaf = document.createElement('div');
+        leaf.className = 'falling-leaf';
+        leaf.style.left = Math.random() * 96 + 'vw';
+        leaf.style.animationDuration = (13 + Math.random() * 10) + 's';
+        leaf.style.animationDelay = (Math.random() * 9) + 's';
+        leaf.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 18 C4 8, 14 4, 20 4 C20 12, 14 20, 4 18 Z" fill="#34d399" opacity="0.65"/><path d="M4 18 L18 6" stroke="#a7f3d0" stroke-width="1.2"/></svg>`;
+        container.appendChild(leaf);
+      }
+
+      // Bintang berkilauan
+      for (let i = 0; i < 22; i++) {
+        const star = document.createElement('div');
+        star.className = 'twinkle-star';
+        const s = 3 + Math.random() * 4;
+        star.style.width = s + 'px';
+        star.style.height = s + 'px';
+        star.style.top = Math.random() * 75 + 'vh';
+        star.style.left = Math.random() * 98 + 'vw';
+        star.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+        star.style.animationDelay = (Math.random() * 3) + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // Efek Riak Air saat tombol bubble diklik
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.btn-bubble');
+      if (!btn) return;
+      playBubbleSound();
+      const circle = document.createElement('span');
+      const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+      const radius = diameter / 2;
+      const rect = btn.getBoundingClientRect();
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${e.clientX - rect.left - radius}px`;
+      circle.style.top = `${e.clientY - rect.top - radius}px`;
+      circle.classList.add('ripple-effect');
+      const oldRipple = btn.querySelector('.ripple-effect');
+      if (oldRipple) oldRipple.remove();
+      btn.appendChild(circle);
+    });
+
+    /* =====================================================================
+       4. NAVIGASI HALAMAN, IDENTITAS SISWA & KARAKTER PEMANDU
+       ===================================================================== */
+    let studentName = 'Siswa Hebat Kelas II';
+
+    function saveStudentName() {
+      const val = document.getElementById('input-student-name').value.trim();
+      const fb = document.getElementById('name-save-feedback');
+      if (val) {
+        studentName = val;
+        document.getElementById('header-student-name').textContent = studentName;
+        document.getElementById('header-student-badge').classList.remove('hidden');
+        document.getElementById('cert-display-name').textContent = studentName;
+        document.getElementById('cert-name-input').value = studentName;
+        fb.textContent = `🎉 Halo ${studentName}! Namamu sudah tersimpan untuk piagam nanti!`;
+        fb.classList.remove('hidden', 'text-rose-600');
+        fb.classList.add('text-emerald-700');
+        playCorrectSound();
+      } else {
+        fb.textContent = '⚠️ Yuk ketik namamu terlebih dahulu pada kotak di atas!';
+        fb.classList.remove('hidden', 'text-emerald-700');
+        fb.classList.add('text-rose-600');
+        playWrongSound();
+      }
+    }
+
+    function navigateTo(sectionId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('sec-' + sectionId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.remove('btn-purple');
+          btn.classList.add('btn-gold');
+        } else {
+          btn.classList.remove('btn-gold');
+          btn.classList.add('btn-purple');
+        }
+      });
+
+      if (sectionId === 'game') {
+        resizeGameCanvas();
+      } else {
+        stopFruitGameLoop();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const mascotQuotes = [
+      "“I like apples! Apa buah kesukaanmu hari ini?”",
+      "“Ayo coba Simulasi Keranjang Buah untuk merangkai kalimat Bahasa Inggris!”",
+      "“Ingat ya: 'I like' artinya saya suka, 'I don't like' artinya saya tidak suka.”",
+      "“Kamu pasti bisa mendapatkan nilai 100 di Kuis Evaluasi! Semangat!”"
+    ];
+    let quoteIdx = 0;
+
+    function interactMascot() {
+      quoteIdx = (quoteIdx + 1) % mascotQuotes.length;
+      document.getElementById('mascot-speech').textContent = mascotQuotes[quoteIdx];
+      speakEnglish("Hello kids! I like fruits!");
+    }
+
+    /* =====================================================================
+       5. MATERI & EKSPLORASI (FLIP CARDS + TEBAK KILAT)
+       ===================================================================== */
+    function renderFruitFlipCards() {
+      const grid = document.getElementById('fruit-cards-grid');
+      grid.innerHTML = FRUITS_DATA.map(f => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped'); playBubbleSound();">
+          <div class="flip-card-inner">
+            <!-- Sisi Depan -->
+            <div class="flip-card-front">
+              <div class="w-24 h-24 flex items-center justify-center mb-1">
+                ${getRealisticFruitSVG(f.id, 'w-24 h-24')}
+              </div>
+              <h3 class="font-display text-xl font-bold text-indigo-950">${f.en}</h3>
+              <p class="text-[11px] font-semibold text-purple-700 mb-2">${f.phonetic}</p>
+              <button onclick="event.stopPropagation(); speakEnglish('${f.en}');" class="btn-bubble btn-gold px-3.5 py-1 text-xs flex items-center gap-1">
+                <span>🔊</span> Dengarkan
+              </button>
+            </div>
+            <!-- Sisi Belakang -->
+            <div class="flip-card-back text-center">
+              <span class="bg-amber-400 text-indigo-950 text-xs font-extrabold px-3 py-0.5 rounded-full mb-1.5">Arti Bahasa Indonesia</span>
+              <h3 class="font-display text-2xl font-bold text-amber-300">${f.indo}</h3>
+              <p class="text-xs text-purple-100 mt-1.5">🎨 Warna: <strong>${f.colorIndo}</strong></p>
+              <p class="text-xs text-purple-100 mt-0.5">😋 Rasa: <strong>${f.tasteIndo}</strong></p>
+              <p class="text-[11px] bg-white/15 rounded-xl px-2.5 py-1.5 mt-2.5 text-amber-100">
+                “I like ${f.plural.toLowerCase()}.”
+              </p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchMaterialTab(tabName) {
+      ['vocab', 'sentence', 'dialogue'].forEach(t => {
+        document.getElementById('mat-panel-' + t).classList.add('hidden');
+        const btn = document.getElementById('mat-tab-' + t);
+        btn.classList.remove('btn-gold');
+        btn.classList.add('btn-purple');
+      });
+      document.getElementById('mat-panel-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('mat-tab-' + tabName);
+      activeBtn.classList.remove('btn-purple');
+      activeBtn.classList.add('btn-gold');
+    }
+
+    // Aktivitas Tebak & Cocokkan Buah Cepat
+    let currentQuickFruit = null;
+
+    function nextQuickMatch() {
+      const shuffled = [...FRUITS_DATA].sort(() => Math.random() - 0.5);
+      currentQuickFruit = shuffled[0];
+      const options = shuffled.slice(0, 4).sort(() => Math.random() - 0.5);
+
+      document.getElementById('quick-match-svg').innerHTML = getRealisticFruitSVG(currentQuickFruit.id, 'w-24 h-24');
+      document.getElementById('quick-match-clue').textContent = currentQuickFruit.clue;
+
+      const fb = document.getElementById('quick-match-feedback');
+      fb.classList.add('hidden');
+
+      const optContainer = document.getElementById('quick-match-options');
+      optContainer.innerHTML = options.map(opt => `
+        <button onclick="checkQuickMatch('${opt.id}')" class="btn-bubble btn-purple py-2.5 px-4 text-sm sm:text-base">
+          ${opt.en}
+        </button>
+      `).join('');
+    }
+
+    function checkQuickMatch(selectedId) {
+      const fb = document.getElementById('quick-match-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+      if (selectedId === currentQuickFruit.id) {
+        fb.classList.add('bg-emerald-100', 'text-emerald-900');
+        fb.innerHTML = `🌟 Benar sekali! Itu adalah <strong>${currentQuickFruit.en}</strong> (${currentQuickFruit.indo}).`;
+        playCorrectSound();
+        speakEnglish(currentQuickFruit.en);
+      } else {
+        fb.classList.add('bg-rose-100', 'text-rose-900');
+        fb.innerHTML = `💡 Hampir tepat! Perhatikan ciri buahnya: <em>${currentQuickFruit.clue}</em> Coba klik jawaban lain ya!`;
+        playWrongSound();
+      }
+    }
+
+    /* =====================================================================
+       6. SIMULASI INTERAKTIF ("FRUIT BASKET & SENTENCE LAB")
+       ===================================================================== */
+    let simSelectedFruitId = 'apple';
+    let simSelectedQty = 1;
+    let simLastZone = 'like';
+    let simLastSentenceEn = 'I like an apple.';
+
+    function initSimulation() {
+      const picker = document.getElementById('sim-fruit-picker');
+      picker.innerHTML = FRUITS_DATA.map(f => `
+        <button
+          onclick="selectSimFruit('${f.id}')"
+          id="sim-pick-${f.id}"
+          class="flex flex-col items-center p-1.5 rounded-2xl border-2 transition ${f.id === simSelectedFruitId ? 'bg-amber-200 border-amber-500 scale-105 shadow' : 'bg-white border-purple-200 hover:bg-purple-50'}"
+        >
+          ${getRealisticFruitSVG(f.id, 'w-11 h-11')}
+          <span class="text-[11px] font-extrabold text-indigo-950 mt-0.5">${f.en}</span>
+        </button>
+      `).join('');
+      placeFruitToZone('like', false);
+    }
+
+    function selectSimFruit(id) {
+      simSelectedFruitId = id;
+      FRUITS_DATA.forEach(f => {
+        const el = document.getElementById('sim-pick-' + f.id);
+        if (f.id === id) {
+          el.className = 'flex flex-col items-center p-1.5 rounded-2xl border-2 transition bg-amber-200 border-amber-500 scale-105 shadow';
+        } else {
+          el.className = 'flex flex-col items-center p-1.5 rounded-2xl border-2 transition bg-white border-purple-200 hover:bg-purple-50';
+        }
+      });
+      placeFruitToZone(simLastZone, true);
+    }
+
+    function updateSimQty(val) {
+      simSelectedQty = parseInt(val, 10);
+      const label = document.getElementById('sim-qty-label');
+      label.textContent = simSelectedQty === 1 ? '1 buah (Singular)' : `${simSelectedQty} buah (Plural)`;
+      placeFruitToZone(simLastZone, false);
+    }
+
+    function placeFruitToZone(zone, shouldSpeak = true) {
+      simLastZone = zone;
+      const fruit = FRUITS_DATA.find(f => f.id === simSelectedFruitId);
+      const likeLayer = document.getElementById('sim-like-fruits-layer');
+      const dislikeLayer = document.getElementById('sim-dislike-fruits-layer');
+      const kidMouth = document.getElementById('sim-kid-mouth');
+
+      // Render buah realistis di atas keranjang atau piring sesuai jumlah (1-5)
+      let fruitsMarkup = '';
+      const baseX = zone === 'like' ? 220 : 680;
+      const baseY = zone === 'like' ? 210 : 254;
+      const offsets = [-48, -24, 0, 24, 48];
+
+      for (let i = 0; i < simSelectedQty; i++) {
+        const cx = baseX + offsets[i] - 26;
+        const cy = baseY - (i % 2 === 0 ? 4 : 12);
+        fruitsMarkup += `<g transform="translate(${cx}, ${cy}) scale(0.45)">${getRealisticFruitSVG(fruit.id, '')}</g>`;
+      }
+
+      if (zone === 'like') {
+        likeLayer.innerHTML = fruitsMarkup;
+        dislikeLayer.innerHTML = '';
+        kidMouth.setAttribute('d', 'M-13 19 Q0 34 13 19'); // Senyum lebar bahagia
+      } else {
+        dislikeLayer.innerHTML = fruitsMarkup;
+        likeLayer.innerHTML = '';
+        kidMouth.setAttribute('d', 'M-11 26 Q0 17 11 26'); // Ekspresi cemberut tidak suka
+      }
+
+      // Penyusunan kalimat Bahasa Inggris otomatis (Singular vs Plural)
+      const numberWords = ['', 'one', 'two', 'three', 'four', 'five'];
+      let nounPhraseEn = '';
+      let nounPhraseIndo = '';
+      let grammarTip = '';
+
+      if (fruit.id === 'grapes') {
+        nounPhraseEn = simSelectedQty === 1 ? 'grapes' : `${numberWords[simSelectedQty]} bunches of grapes`;
+        nounPhraseIndo = simSelectedQty === 1 ? 'anggur' : `${simSelectedQty} ikat anggur`;
+        grammarTip = `Kata <strong>“grapes”</strong> selalu memakai akhiran <strong>-s</strong> karena buah anggur berbentuk butiran banyak.`;
+      } else if (simSelectedQty === 1) {
+        nounPhraseEn = `${fruit.article} ${fruit.en.toLowerCase()}`;
+        nounPhraseIndo = `sebuah ${fruit.indo.toLowerCase()}`;
+        grammarTip = fruit.article === 'an'
+          ? `Karena kata <strong>“${fruit.en.toLowerCase()}”</strong> diawali bunyi vokal, untuk 1 buah digunakan <strong>“an ${fruit.en.toLowerCase()}”</strong>.`
+          : `Karena kata <strong>“${fruit.en.toLowerCase()}”</strong> diawali huruf konsonan, untuk 1 buah digunakan <strong>“a ${fruit.en.toLowerCase()}”</strong>.`;
+      } else {
+        nounPhraseEn = `${numberWords[simSelectedQty]} ${fruit.plural.toLowerCase()}`;
+        nounPhraseIndo = `${simSelectedQty} buah ${fruit.indo.toLowerCase()}`;
+        grammarTip = `Karena jumlahnya lebih dari satu (<strong>${simSelectedQty}</strong>), nama buah berubah menjadi bentuk jamak <strong>“${fruit.plural.toLowerCase()}”</strong>.`;
+      }
+
+      const verbEn = zone === 'like' ? 'I like' : "I don't like";
+      const verbIndo = zone === 'like' ? 'Saya suka' : 'Saya tidak suka';
+
+      simLastSentenceEn = `${verbEn} ${nounPhraseEn}.`;
+      document.getElementById('sim-result-english').textContent = `“${simLastSentenceEn}”`;
+      document.getElementById('sim-result-indo').textContent = `Artinya: ${verbIndo} ${nounPhraseIndo}.`;
+      document.getElementById('sim-result-grammar').innerHTML = `📘 <strong>Penjelasan:</strong> ${grammarTip}`;
+
+      if (shouldSpeak) {
+        speakEnglish(simLastSentenceEn.replace("don't", "do not"));
+      }
+    }
+
+    function speakSimSentence() {
+      speakEnglish(simLastSentenceEn.replace("don't", "do not"));
+    }
+
+    function resetSimulation() {
+      document.getElementById('sim-like-fruits-layer').innerHTML = '';
+      document.getElementById('sim-dislike-fruits-layer').innerHTML = '';
+      document.getElementById('sim-qty-slider').value = 1;
+      simSelectedQty = 1;
+      document.getElementById('sim-qty-label').textContent = '1 buah (Singular)';
+      document.getElementById('sim-result-english').textContent = '“Pilih buah di atas lalu masukkan ke keranjang atau piring!”';
+      document.getElementById('sim-result-indo').textContent = 'Meja sudah dibersihkan.';
+      playBubbleSound();
+    }
+
+    /* =====================================================================
+       7. GAME EDUKASI ("FRUIT CATCHER DASH" DI HTML5 CANVAS)
+       ===================================================================== */
+    let gameAnimId = null;
+    let gameTimerInterval = null;
+    let gameRunning = false;
+    let gameScore = 0;
+    let gameLives = 3;
+    let gameTimeLeft = 45;
+    let gameTargetFruit = FRUITS_DATA[0];
+    let basketX = 0.5; // 0..1 proporsional lebar canvas
+    let moveDir = 0;
+    let fallingFruits = [];
+    let particles = [];
+
+    function resizeGameCanvas() {
+      const canvas = document.getElementById('fruit-game-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 640;
+      canvas.height = rect.height || 380;
+    }
+
+    window.addEventListener('resize', resizeGameCanvas);
+
+    function pickNewGameTarget() {
+      gameTargetFruit = FRUITS_DATA[Math.floor(Math.random() * FRUITS_DATA.length)];
+      const promptText = `Catch the ${gameTargetFruit.en}! (${gameTargetFruit.indo})`;
+      document.getElementById('game-target-prompt').textContent = promptText;
+    }
+
+    function speakGameTarget() {
+      speakEnglish(`Catch the ${gameTargetFruit.en}`);
+    }
+
+    function setGameMove(dir) {
+      moveDir = dir;
+    }
+
+    function startFruitGame() {
+      resizeGameCanvas();
+      gameRunning = true;
+      gameScore = 0;
+      gameLives = 3;
+      gameTimeLeft = 45;
+      fallingFruits = [];
+      particles = [];
+      basketX = 0.5;
+
+      updateGameHUD();
+      pickNewGameTarget();
+      speakGameTarget();
+
+      document.getElementById('game-overlay').classList.add('hidden');
+      document.getElementById('btn-game-speak').classList.remove('hidden');
+
+      clearInterval(gameTimerInterval);
+      gameTimerInterval = setInterval(() => {
+        if (!gameRunning) return;
+        gameTimeLeft--;
+        updateGameHUD();
+        if (gameTimeLeft <= 0) {
+          endFruitGame('Waktu Habis!');
+        }
+      }, 1000);
+
+      cancelAnimationFrame(gameAnimId);
+      let lastSpawn = 0;
+
+      function loop(timestamp) {
+        if (!gameRunning) return;
+        if (timestamp - lastSpawn > 1150) {
+          spawnFallingFruit();
+          lastSpawn = timestamp;
+        }
+        updateAndDrawGame();
+        gameAnimId = requestAnimationFrame(loop);
+      }
+      gameAnimId = requestAnimationFrame(loop);
+    }
+
+    function stopFruitGameLoop() {
+      gameRunning = false;
+      clearInterval(gameTimerInterval);
+      cancelAnimationFrame(gameAnimId);
+    }
+
+    function spawnFallingFruit() {
+      // 50% peluang muncul buah target agar seru & adil
+      const isTarget = Math.random() < 0.5;
+      const fruit = isTarget
+        ? gameTargetFruit
+        : FRUITS_DATA[Math.floor(Math.random() * FRUITS_DATA.length)];
+      fallingFruits.push({
+        fruit: fruit,
+        x: 0.1 + Math.random() * 0.8,
+        y: -30,
+        speed: 2.1 + Math.random() * 1.4
+      });
+    }
+
+    function updateGameHUD() {
+      document.getElementById('game-score').textContent = gameScore;
+      document.getElementById('game-lives').textContent = '❤️'.repeat(Math.max(0, gameLives)) || '💔';
+      document.getElementById('game-timer').textContent = gameTimeLeft;
+    }
+
+    function updateAndDrawGame() {
+      const canvas = document.getElementById('fruit-game-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Gerakkan keranjang
+      basketX += moveDir * 0.016;
+      basketX = Math.max(0.1, Math.min(0.9, basketX));
+
+      const bWidth = Math.min(115, W * 0.22);
+      const bHeight = 46;
+      const bx = basketX * W - bWidth / 2;
+      const by = H - bHeight - 14;
+
+      // Gambar Keranjang Pemain
+      ctx.save();
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bWidth, bHeight, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = 'bold 14px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🧺 MY BASKET', basketX * W, by + 28);
+      ctx.restore();
+
+      // Update & Gambar Buah Jatuh dalam Gelembung
+      for (let i = fallingFruits.length - 1; i >= 0; i--) {
+        const item = fallingFruits[i];
+        item.y += item.speed;
+        const px = item.x * W;
+        const py = item.y;
+
+        // Gelembung transparan pembungkus buah
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, 28, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Emoji Buah Tajam + Label
+        ctx.font = '32px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.fruit.emoji, px, py);
+        ctx.restore();
+
+        // Deteksi Tangkapan Keranjang
+        if (py + 22 >= by && py - 22 <= by + bHeight && px >= bx - 12 && px <= bx + bWidth + 12) {
+          if (item.fruit.id === gameTargetFruit.id) {
+            gameScore += 10;
+            playCorrectSound();
+            spawnStarParticles(px, py, '#fde047');
+            pickNewGameTarget();
+          } else {
+            gameLives--;
+            playWrongSound();
+            spawnStarParticles(px, py, '#fb7185');
+            if (gameLives <= 0) {
+              updateGameHUD();
+              endFruitGame('Nyawa Habis!');
+              return;
+            }
+          }
+          updateGameHUD();
+          fallingFruits.splice(i, 1);
+          continue;
+        }
+
+        if (py > H + 40) {
+          fallingFruits.splice(i, 1);
+        }
+      }
+
+      // Gambar Partikel Bintang
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.03;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function spawnStarParticles(x, y, color) {
+      for (let i = 0; i < 12; i++) {
+        particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function endFruitGame(reason) {
+      stopFruitGameLoop();
+      playCelebrationSound();
+      const overlay = document.getElementById('game-overlay');
+      overlay.classList.remove('hidden');
+      document.getElementById('game-overlay-icon').textContent = gameScore >= 50 ? '🏆🌟🎉' : '👏🍎';
+      document.getElementById('game-overlay-title').textContent = `${reason} Skor Kamu: ${gameScore}`;
+      document.getElementById('game-overlay-desc').textContent =
+        gameScore >= 50
+          ? 'Hebat sekali! Kamu sangat cepat mengenali buah dalam Bahasa Inggris!'
+          : 'Bagus! Yuk main lagi untuk mengumpulkan lebih banyak poin!';
+      const starsEl = document.getElementById('game-stars-result');
+      starsEl.classList.remove('hidden');
+      starsEl.textContent = gameScore >= 70 ? '⭐⭐⭐' : gameScore >= 30 ? '⭐⭐' : '⭐';
+    }
+
+    // Kontrol Mouse / Sentuh langsung di Canvas Game
+    (function setupGameTouchControls() {
+      const canvas = document.getElementById('fruit-game-canvas');
+      function updatePointer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        basketX = (clientX - rect.left) / rect.width;
+      }
+      canvas.addEventListener('mousemove', e => { if (gameRunning) updatePointer(e.clientX); });
+      canvas.addEventListener('touchmove', e => {
+        if (gameRunning && e.touches.length > 0) {
+          e.preventDefault();
+          updatePointer(e.touches[0].clientX);
+        }
+      }, { passive: false });
+      window.addEventListener('keydown', e => {
+        if (!gameRunning) return;
+        if (e.key === 'ArrowLeft') moveDir = -1;
+        if (e.key === 'ArrowRight') moveDir = 1;
+      });
+      window.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') moveDir = 0;
+      });
+    })();
+
+    /* =====================================================================
+       8. CONTOH SOAL & PEMBAHASAN BERTAHAP
+       ===================================================================== */
+    const EXAMPLE_QUESTIONS = [
+      {
+        num: 1,
+        level: 'Mudah',
+        fruitId: 'banana',
+        question: 'Look at the picture! What fruit is it? (Perhatikan gambar! Buah apakah ini?)',
+        options: ['A. Apple', 'B. Banana', 'C. Orange', 'D. Mango'],
+        answer: 'B. Banana',
+        steps: [
+          'Langkah 1: Amati ciri gambar buah di samping (berwarna kuning cerah dan berbentuk melengkung panjang).',
+          'Langkah 2: Dalam Bahasa Indonesia buah tersebut adalah Pisang.',
+          'Langkah 3: Bahasa Inggris dari Pisang adalah <strong>Banana</strong>. Jadi jawaban yang benar adalah <strong>B. Banana</strong>.'
+        ]
+      },
+      {
+        num: 2,
+        level: 'Mudah',
+        fruitId: 'strawberry',
+        question: '“Saya suka buah stroberi.” In English is ...',
+        options: ['A. I don’t like strawberries.', 'B. I like apples.', 'C. I like strawberries.', 'D. Do you like strawberries?'],
+        answer: 'C. I like strawberries.',
+        steps: [
+          'Langkah 1: Kata “Saya suka” dalam Bahasa Inggris adalah <strong>I like</strong>.',
+          'Langkah 2: Buah stroberi dalam Bahasa Inggris adalah <strong>strawberry</strong> (jamak: <em>strawberries</em>).',
+          'Langkah 3: Gabungkan menjadi <strong>“I like strawberries.”</strong> (Jawaban C).'
+        ]
+      },
+      {
+        num: 3,
+        level: 'Sedang',
+        fruitId: 'watermelon',
+        question: 'Siti: “Do you like watermelon?” — Edo: “No, ...”',
+        options: ['A. Yes, I do', 'B. I don’t', 'C. I like', 'D. Yes, it is'],
+        answer: 'B. I don’t',
+        steps: [
+          'Langkah 1: Pertanyaan dimulai dengan <strong>“Do you like ...?”</strong> (Apakah kamu suka ...?).',
+          'Langkah 2: Jika jawabannya tidak suka (diawali kata <strong>No</strong>), pasangan kata yang tepat adalah <strong>“No, I don’t.”</strong>',
+          'Langkah 3: Jadi jawaban yang tepat adalah <strong>B. I don’t</strong>.'
+        ]
+      },
+      {
+        num: 4,
+        level: 'Sedang',
+        fruitId: 'pineapple',
+        question: 'I am yellow inside. My skin is rough and I have a green crown on my head. What am I?',
+        options: ['A. Grapes', 'B. Orange', 'C. Pineapple', 'D. Banana'],
+        answer: 'C. Pineapple',
+        steps: [
+          'Langkah 1: Pahami petunjuk: daging buah kuning (<em>yellow inside</em>), kulit kasar bersisik (<em>rough skin</em>), dan bermahkota daun hijau (<em>green crown</em>).',
+          'Langkah 2: Buah yang memiliki mahkota daun hijau di atasnya adalah Nanas.',
+          'Langkah 3: Bahasa Inggris dari Nanas adalah <strong>Pineapple</strong> (Jawaban C).'
+        ]
+      }
+    ];
+
+    function renderExamples() {
+      const container = document.getElementById('examples-container');
+      container.innerHTML = EXAMPLE_QUESTIONS.map((ex, idx) => `
+        <div class="bg-gradient-to-r from-purple-50 to-amber-50/60 border-2 border-purple-200 rounded-3xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-purple-700 text-white font-display font-bold text-xs px-3 py-1 rounded-full">Contoh Soal #${ex.num} (${ex.level})</span>
+            <button onclick="speakEnglish('${ex.question.replace(/'/g, '')}')" class="btn-bubble btn-purple px-3 py-1 text-xs">🔊 Dengar Soal</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-3 flex justify-center bg-white rounded-2xl p-3 border border-amber-200">
+              ${getRealisticFruitSVG(ex.fruitId, 'w-20 h-20')}
+            </div>
+            <div class="sm:col-span-9 space-y-2">
+              <p class="font-display text-lg font-bold text-indigo-950">${ex.question}</p>
+              <div class="grid grid-cols-2 gap-2 text-sm font-bold text-slate-700">
+                ${ex.options.map(o => `<div class="bg-white px-3 py-1.5 rounded-xl border border-purple-100">${o}</div>`).join('')}
+              </div>
+              <button onclick="toggleExampleSteps(${idx})" class="btn-bubble btn-gold px-4 py-2 text-xs sm:text-sm mt-2">
+                🔍 Lihat Pembahasan Langkah demi Langkah
+              </button>
+              <div id="ex-steps-${idx}" class="hidden bg-white border-2 border-emerald-400 rounded-2xl p-3.5 mt-2 space-y-1 text-sm text-slate-700">
+                <p class="font-extrabold text-emerald-700">✅ Kunci Jawaban: ${ex.answer}</p>
+                ${ex.steps.map(s => `<p>• ${s}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleExampleSteps(idx) {
+      const box = document.getElementById('ex-steps-' + idx);
+      box.classList.toggle('hidden');
+      playBubbleSound();
+    }
+
+    /* =====================================================================
+       9. SISTEM KUIS EVALUASI (10 SOAL PILIHAN GANDA + UMPAN BALIK + PIAGAM)
+       ===================================================================== */
+    const QUIZ_QUESTIONS = [
+      {
+        level: 'Mudah',
+        fruitId: 'apple',
+        question: 'Look at the picture! It is a red ...',
+        options: ['Apple', 'Banana', 'Grapes', 'Pineapple'],
+        correctIndex: 0,
+        explanation: 'Gambar menunjukkan buah Apel berwarna merah. Dalam Bahasa Inggris apel adalah “Apple”.'
+      },
+      {
+        level: 'Mudah',
+        fruitId: 'orange',
+        question: 'Bahasa Inggris dari buah “Jeruk” adalah ...',
+        options: ['Mango', 'Orange', 'Watermelon', 'Strawberry'],
+        correctIndex: 1,
+        explanation: '“Orange” artinya Jeruk. Mango = Mangga, Watermelon = Semangka, Strawberry = Stroberi.'
+      },
+      {
+        level: 'Mudah',
+        fruitId: 'grapes',
+        question: 'Buah pada gambar di samping berwarna ungu dan bergerombol. Namanya adalah ...',
+        options: ['Banana', 'Apple', 'Grapes', 'Mango'],
+        correctIndex: 2,
+        explanation: 'Buah bulat kecil bergerombol berwarna ungu adalah Anggur, dalam Bahasa Inggris disebut “Grapes”.'
+      },
+      {
+        level: 'Mudah',
+        fruitId: 'banana',
+        question: 'Budi: “I like ...” (Budi menyukai buah pisang pada gambar)',
+        options: ['pineapples', 'oranges', 'apples', 'bananas'],
+        correctIndex: 3,
+        explanation: 'Gambar di samping adalah Pisang (Banana). Jadi kalimatnya “I like bananas.”'
+      },
+      {
+        level: 'Sedang',
+        fruitId: 'mango',
+        question: 'Susunlah kata berikut menjadi kalimat yang benar:  like – I – mangoes',
+        options: ['Mangoes I like', 'I like mangoes', 'Like I mangoes', 'I mangoes like'],
+        correctIndex: 1,
+        explanation: 'Pola kalimat menyatakan kesukaan diawali subjek “I” + “like” + nama buah: “I like mangoes.”'
+      },
+      {
+        level: 'Sedang',
+        fruitId: 'pineapple',
+        question: 'Rina tidak menyukai buah nanas. Kalimat Bahasa Inggris yang tepat adalah ...',
+        options: ['I like pineapples.', 'Do you like pineapples?', 'I don’t like pineapples.', 'Yes, I like pineapples.'],
+        correctIndex: 2,
+        explanation: 'Untuk menyatakan ketidaksukaan digunakan “I don’t like ...” (Saya tidak suka ...).'
+      },
+      {
+        level: 'Sedang',
+        fruitId: 'watermelon',
+        question: 'Ayu: “Do you like watermelon?” — Beni: “Yes, ...”',
+        options: ['I don’t', 'I do', 'you do', 'she does'],
+        correctIndex: 1,
+        explanation: 'Pertanyaan “Do you like ...?” jika dijawab “Yes”, pasangannya adalah “Yes, I do.”'
+      },
+      {
+        level: 'Sedang',
+        fruitId: 'strawberry',
+        question: 'Perhatikan ejaan huruf yang hilang:  S – T – R – A – W – B – E – R – R – ...',
+        options: ['I', 'E', 'Y', 'A'],
+        correctIndex: 2,
+        explanation: 'Ejaan yang benar untuk Stroberi dalam Bahasa Inggris adalah S-T-R-A-W-B-E-R-R-Y (Strawberry).'
+      },
+      {
+        level: 'Sulit',
+        fruitId: 'watermelon',
+        question: 'This fruit is big and round. The skin is green, and the inside is red with black seeds. It is a ...',
+        options: ['Watermelon', 'Pineapple', 'Banana', 'Orange'],
+        correctIndex: 0,
+        explanation: 'Buah besar berkulit hijau dengan daging merah dan biji hitam adalah Semangka (Watermelon).'
+      },
+      {
+        level: 'Sulit',
+        fruitId: 'apple',
+        question: 'Dina has 1 apple and 2 oranges. In English, 1 apple is written as “... apple”.',
+        options: ['a', 'an', 'two', 'many'],
+        correctIndex: 1,
+        explanation: 'Kata “apple” diawali huruf vokal (a), sehingga untuk jumlah 1 buah menggunakan kata sandang “an” (an apple).'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScoreCount = 0;
+    let quizAnswersHistory = [];
+    let quizAnsweredCurrent = false;
+
+    function loadQuizQuestion() {
+      quizAnsweredCurrent = false;
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+      document.getElementById('quiz-progress-badge').textContent = `Soal ${currentQuizIdx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+
+      const diffTag = document.getElementById('quiz-difficulty-tag');
+      diffTag.textContent = `Level: ${q.level}`;
+      diffTag.className = q.level === 'Mudah'
+        ? 'bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full'
+        : q.level === 'Sedang'
+          ? 'bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full'
+          : 'bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full';
+
+      document.getElementById('quiz-visual-box').innerHTML = getRealisticFruitSVG(q.fruitId, 'w-24 h-24');
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optGrid = document.getElementById('quiz-options-grid');
+      optGrid.innerHTML = q.options.map((opt, idx) => `
+        <button
+          onclick="selectQuizOption(${idx})"
+          id="quiz-opt-btn-${idx}"
+          class="btn-bubble btn-purple py-3.5 px-5 text-left text-base sm:text-lg flex items-center gap-3"
+        >
+          <span class="w-8 h-8 rounded-full bg-amber-400 text-indigo-950 font-extrabold flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+    }
+
+    function speakCurrentQuiz() {
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      speakEnglish(q.question);
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnsweredCurrent) return;
+      quizAnsweredCurrent = true;
+
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      const isCorrect = selectedIdx === q.correctIndex;
+
+      if (isCorrect) {
+        quizScoreCount++;
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+
+      quizAnswersHistory.push({
+        num: currentQuizIdx + 1,
+        isCorrect: isCorrect
+      });
+
+      // Warnai tombol pilihan
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById('quiz-opt-btn-' + idx);
+        btn.disabled = true;
+        btn.classList.remove('btn-purple');
+        if (idx === q.correctIndex) {
+          btn.classList.add('btn-emerald');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('btn-rose');
+        } else {
+          btn.classList.add('bg-slate-300', 'text-slate-600');
+        }
+      });
+
+      // Tampilkan Umpan Balik Ramah Anak
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbIcon = document.getElementById('quiz-feedback-icon');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbExp = document.getElementById('quiz-feedback-explanation');
+      const nextBtn = document.getElementById('btn-quiz-next');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950');
+
+      if (isCorrect) {
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        fbIcon.textContent = '🌟';
+        fbTitle.textContent = 'Hebat Sekali! Jawabanmu Benar!';
+      } else {
+        fbBox.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
+        fbIcon.textContent = '💡';
+        fbTitle.textContent = `Tetap Semangat! Jawaban yang tepat adalah "${q.options[q.correctIndex]}".`;
+      }
+
+      fbExp.textContent = q.explanation;
+      nextBtn.textContent = currentQuizIdx === QUIZ_QUESTIONS.length - 1 ? 'Lihat Nilai & Piagam 🏆' : 'Soal Berikutnya ➡️';
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+        currentQuizIdx++;
+        loadQuizQuestion();
+      } else {
+        showQuizFinalResult();
+      }
+    }
+
+    function showQuizFinalResult() {
+      playCelebrationSound();
+      document.getElementById('quiz-active-box').classList.add('hidden');
+      document.getElementById('quiz-result-box').classList.remove('hidden');
+
+      const finalScore = quizScoreCount * 10;
+      const wrongCount = QUIZ_QUESTIONS.length - quizScoreCount;
+
+      document.getElementById('res-final-score').textContent = finalScore;
+      document.getElementById('res-correct-count').textContent = quizScoreCount;
+      document.getElementById('res-wrong-count').textContent = wrongCount;
+
+      // Pesan motivasi & predikat piagam
+      let motivation = '';
+      let predicate = '';
+      if (finalScore >= 90) {
+        motivation = 'Luar Biasa! Kamu Bintang Bahasa Inggris Kelas II SDN UJUNGALANG 01!';
+        predicate = 'ISTIMEWA (A+)';
+      } else if (finalScore >= 70) {
+        motivation = 'Bagus Sekali! Kamu sudah memahami kosakata dan kalimat I Like Fruits dengan baik!';
+        predicate = 'SANGAT BAIK (A)';
+      } else {
+        motivation = 'Terus Semangat Belajar! Yuk pelajari kembali kartu buah dan coba ulangi kuisnya ya!';
+        predicate = 'BAIK (B)';
+      }
+
+      document.getElementById('quiz-motivation-msg').textContent = motivation;
+      document.getElementById('cert-predicate').textContent = predicate;
+      document.getElementById('cert-score-badge').textContent = finalScore;
+      document.getElementById('cert-display-name').textContent = studentName;
+      document.getElementById('cert-name-input').value = studentName === 'Siswa Hebat Kelas II' ? '' : studentName;
+
+      // Rekap pil per nomor
+      const pills = document.getElementById('res-recap-pills');
+      pills.innerHTML = quizAnswersHistory.map(item => `
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${item.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+          No.${item.num} ${item.isCorrect ? '✓' : '✗'}
+        </span>
+      `).join('');
+    }
+
+    function updateCertificateName() {
+      const val = document.getElementById('cert-name-input').value.trim();
+      if (val) {
+        studentName = val;
+        document.getElementById('cert-display-name').textContent = studentName;
+        document.getElementById('header-student-name').textContent = studentName;
+        document.getElementById('header-student-badge').classList.remove('hidden');
+        playCorrectSound();
+      }
+    }
+
+    function restartQuiz() {
+      currentQuizIdx = 0;
+      quizScoreCount = 0;
+      quizAnswersHistory = [];
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      loadQuizQuestion();
+    }
+
+    /* =====================================================================
+       10. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+       ===================================================================== */
+    window.onload = function () {
+      initOceanDecorations();
+      renderFruitFlipCards();
+      nextQuickMatch();
+      initSimulation();
+      renderExamples();
+      loadQuizQuestion();
+    };
+  </script>
+</body>
+</html>
